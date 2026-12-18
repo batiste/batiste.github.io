@@ -3,7 +3,7 @@
   <head>
     <title>Swiss Real Estate: Buy vs Rent + Invest Calculator</title>
     <meta charset="utf-8">
-    <meta name="description" content="Swiss Real Estate decision tool: compare buying vs renting and investing the difference. Accounts for opportunity cost of down payment in stocks.">
+    <meta name="description" content="Swiss real estate calculator: buy vs rent and invest, break-even price for a given rent, rental yield and return on own funds, bank affordability check, Vaud tax rules and the 2029 end of imputed rental value.">
     <meta name="author" content="Batiste Bieler">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <style>
@@ -111,6 +111,64 @@
         }
         .percent {
             width: 4em;
+        }
+
+        /* Rows computed from the inputs: grey, with a leading "=" */
+        .styled-table tbody tr.computed td:nth-child(1),
+        .styled-table tbody tr.computed td:nth-child(2) {
+            color: #666;
+        }
+        .styled-table tbody tr.computed td:nth-child(2)::before {
+            content: "= ";
+            color: #aaa;
+        }
+
+        /* Key inputs, mirrored from the table */
+        .key-inputs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px 22px;
+            align-items: flex-end;
+            background: #fffde7;
+            border-left: 4px solid #f9a825;
+            border-radius: 4px;
+            padding: 10px 14px;
+            margin: 16px 0;
+        }
+        .key-inputs label {
+            display: flex;
+            flex-direction: column;
+            font-size: 0.85em;
+            color: #5d4037;
+            gap: 3px;
+        }
+        .key-inputs input {
+            width: 8em;
+        }
+        .key-inputs input.percent {
+            width: 4.5em;
+        }
+        .key-inputs .key-share {
+            margin-left: auto;
+            font-size: 0.85em;
+            padding: 4px 10px;
+            border: 1px solid #00695c;
+            border-radius: 4px;
+            background: #fff;
+            color: #00695c;
+            cursor: pointer;
+        }
+        .key-inputs .key-share + .key-more {
+            margin-left: 0;
+        }
+        .key-inputs .key-more {
+            font-size: 0.85em;
+            margin-left: auto;
+            color: #00695c;
+        }
+        .money {
+            text-align: right;
+            font-variant-numeric: tabular-nums;
         }
 
         .comparison-container {
@@ -232,6 +290,31 @@
             display: none;
         }
 
+        .affordability-line {
+            margin-top: 8px;
+            font-size: 0.9em;
+        }
+        .afford-ok {
+            color: #1b5e20;
+        }
+        .afford-ko {
+            color: #b71c1c;
+            font-weight: 600;
+        }
+
+        .floating-close {
+            position: absolute;
+            top: 4px;
+            right: 6px;
+            border: 0;
+            background: none;
+            font-size: 18px;
+            line-height: 1;
+            color: #78909c;
+            cursor: pointer;
+            padding: 4px;
+        }
+
         .floating-summary h4 {
             margin: 0 0 6px 0;
             color: #00695c;
@@ -259,6 +342,126 @@
             text-decoration: underline;
         }
 
+        .breakeven {
+            --series-1: #257de0;
+            --series-2: #f47230;
+            --grid: #e6e6e6;
+            --text-secondary: #666;
+            margin: 20px 0;
+            padding: 15px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+        }
+
+        .breakeven h3 {
+            margin-top: 0;
+            color: #009879;
+        }
+
+        .stat-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+        }
+
+        @media (max-width: 700px) {
+            .stat-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .stat {
+            background: #f9f9f9;
+            border-radius: 6px;
+            padding: 10px 12px;
+        }
+
+        .stat-label {
+            font-size: 0.85em;
+            color: var(--text-secondary);
+        }
+
+        .stat-value {
+            font-size: 1.4em;
+            font-weight: bold;
+            color: #004d39;
+            margin: 2px 0;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .stat-sub {
+            font-size: 0.85em;
+            color: #333;
+        }
+
+        .breakeven-note {
+            font-size: 0.9em;
+            color: #555;
+            margin: 10px 0;
+        }
+
+        .chart-legend {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px 18px;
+            font-size: 0.85em;
+            color: #333;
+            margin-top: 12px;
+        }
+
+        .swatch {
+            display: inline-block;
+            width: 16px;
+            height: 3px;
+            vertical-align: middle;
+            margin-right: 6px;
+            border-radius: 2px;
+        }
+
+        .swatch-dashed {
+            background: repeating-linear-gradient(90deg, var(--series-1) 0 4px, transparent 4px 7px);
+        }
+
+        .chart-wrap {
+            position: relative;
+        }
+
+        #breakevenChart {
+            width: 100%;
+            height: auto;
+            display: block;
+            touch-action: none;
+        }
+
+        #breakevenChart text {
+            font-size: 12px;
+            fill: var(--text-secondary);
+            font-variant-numeric: tabular-nums;
+        }
+
+        .chart-tooltip {
+            position: absolute;
+            pointer-events: none;
+            background: #fff;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+            padding: 8px 10px;
+            font-size: 12.5px;
+            line-height: 1.5;
+            white-space: nowrap;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .chart-tooltip i {
+            display: inline-block;
+            width: 10px;
+            height: 3px;
+            margin-right: 6px;
+            vertical-align: middle;
+            border-radius: 2px;
+        }
+
         @media (max-width: 900px) {
             .floating-summary {
                 width: auto;
@@ -277,6 +480,26 @@
     <strong>Financial decision tool</strong> for Swiss property buyers. Compares the true cost of buying vs. renting and investing the down payment in stocks (~5–7% annual return). This accounts for the opportunity cost of capital—the critical factor most calculators ignore.
 </p>
 
+<div class="key-inputs" aria-label="Key inputs">
+    <label>Price (CHF)
+        <input type="text" inputmode="decimal" class="money" data-mirror="price">
+    </label>
+    <label>Monthly rent (CHF)
+        <input type="text" inputmode="decimal" class="money" data-mirror="monthlyRent">
+    </label>
+    <label>Down payment (%)
+        <input type="number" class="percent" step="1" data-mirror="downPayment">
+    </label>
+    <label>Mortgage rate (%)
+        <input type="number" class="percent" step="0.1" data-mirror="interest">
+    </label>
+    <label>Stock return (%)
+        <input type="number" class="percent" step="0.5" data-mirror="stockReturn">
+    </label>
+    <button type="button" class="key-share" id="copyLink">Copy link to this case</button>
+    <a class="key-more" href="#parameters">All parameters ↓</a>
+</div>
+
 <div class="comparison-container" id="comparisonResults" style="display: none;">
     <div class="scenario-box" id="buyingBox">
         <h3>📊 Monthly Cost: Buying</h3>
@@ -292,17 +515,10 @@
             <span>Property tax:</span>
             <span id="monthlyPropertyTax">-</span>
         </div>
-        <div class="scenario-line">
-            <span>Gross cost:</span>
-            <span id="monthlyGrossCost">-</span>
-        </div>
-        <div class="scenario-line">
-            <span>Opportunity cost:</span>
-            <span id="monthlyOpportunityCost">included in renting side</span>
-        </div>
         <div class="scenario-total">
-            Real cost: <span id="monthlyRealCostBuying">-</span>
+            Total: <span id="monthlyRealCostBuying">-</span>
         </div>
+        <div class="affordability-line" id="affordabilityTop">-</div>
     </div>
 
     <div class="scenario-box" id="rentingBox">
@@ -312,11 +528,11 @@
             <span id="monthlyRentDisplay">-</span>
         </div>
         <div class="scenario-line">
-            <span style="color: #4caf50;">Stock return on same equity:</span>
-            <span style="color: #4caf50;" id="monthlyStockReturns">-</span>
+            <span style="color: #2e7d32;">Stock return on the own funds you keep:</span>
+            <span style="color: #2e7d32;" id="monthlyStockReturns">-</span>
         </div>
         <div class="scenario-total">
-            Real cost: <span id="monthlyRealCostRenting">-</span>
+            Total: <span id="monthlyRealCostRenting">-</span>
         </div>
     </div>
 </div>
@@ -326,15 +542,53 @@
     <div class="verdict-value" id="verdictText"></div>
 </div>
 
+<div id="breakevenBox" class="breakeven" style="display: none;">
+    <h3>Break-even</h3>
+    <div class="stat-grid">
+        <div class="stat">
+            <div class="stat-label">Break-even price for this rent</div>
+            <div class="stat-value" id="breakevenPrice">-</div>
+            <div class="stat-sub" id="breakevenPriceSub">-</div>
+        </div>
+        <div class="stat">
+            <div class="stat-label">Break-even rent for this price</div>
+            <div class="stat-value" id="breakevenRent">-</div>
+            <div class="stat-sub" id="breakevenRentSub">-</div>
+        </div>
+        <div class="stat">
+            <div class="stat-label">Price-to-rent ratio</div>
+            <div class="stat-value" id="priceToRent">-</div>
+            <div class="stat-sub" id="priceToRentSub">-</div>
+        </div>
+    </div>
+    <p class="breakeven-note" id="userCostNote">-</p>
+    <p class="breakeven-note" id="appreciationNote">-</p>
+
+    <div class="chart-legend">
+        <span><i class="swatch" style="background: var(--series-1);"></i>Monthly cost of owning (incl. forgone stock return)</span>
+        <span id="legendAppreciation"><i class="swatch swatch-dashed"></i>Same, minus appreciation</span>
+        <span><i class="swatch" style="background: var(--series-2);"></i>Monthly rent</span>
+    </div>
+    <div class="chart-wrap">
+        <svg id="breakevenChart" viewBox="0 0 800 300" role="img" aria-label="Monthly cost of owning versus rent, by property price"></svg>
+        <div id="chartTooltip" class="chart-tooltip" style="display: none;"></div>
+    </div>
+    <p class="breakeven-note">
+        The cost of owning grows with the price; rent does not. Where they cross is the break-even price: left of it, buying is cheaper; right of it, renting and investing is. Hover the chart to read values. Income tax is left out.
+    </p>
+</div>
+
 <div id="floatingSummary" class="floating-summary">
+    <button type="button" class="floating-close" id="floatingClose" aria-label="Hide summary">×</button>
     <h4>Quick Buy vs Rent</h4>
-    <div class="floating-summary-line">Buying real cost: <span id="floatingBuyingCost">-</span></div>
-    <div class="floating-summary-line">Renting real cost: <span id="floatingRentingCost">-</span></div>
+    <div class="floating-summary-line">Buying: <span id="floatingBuyingCost">-</span> / month</div>
+    <div class="floating-summary-line">Renting: <span id="floatingRentingCost">-</span> / month</div>
+    <div class="floating-summary-line">Break-even price: <span id="floatingBreakeven">-</span></div>
     <div class="floating-summary-result" id="floatingVerdict">-</div>
     <a class="floating-summary-link" href="#comparisonResults">Back to top comparison</a>
 </div>
 
-<h2>Property & Investment Parameters</h2>
+<h2 id="parameters">Property & Investment Parameters</h2>
 
 <p class="section-note">Enter your property details, rental assumptions, and investment returns.</p>
 
@@ -355,10 +609,10 @@
         Price of the property
     </td>
     <td>
-        <input type="number" value="500000" id="price" step=50000> CHF
+        <input type="text" inputmode="decimal" class="money" value="500000" id="price"> CHF
     </td>
     <td>
-        Buying price, without notary fees.
+        Buying price, without notary fees. If the property needs work, add the renovation cost here.
     </td>
 </tr>
 
@@ -383,20 +637,32 @@
         <input type="number" class="percent" value=20 step=1 id="downPayment"> %
     </td>
     <td>
-        20% is the minimum (2022).
+        Swiss minimum: 20% of the price, at least half of it in cash (not from the pension fund).
     </td>
 </tr>
 
 
-<tr>
+<tr class="computed">
     <td>
-        Down payment
+        Own funds (equity)
     </td>
     <td>
         <span id="downPaymentReal">-</span> CHF
     </td>
     <td>
-        Down payment to obtain a mortgage. This is invested capital with opportunity cost.
+        Your own money: down payment % of the price <strong>plus all buying fees</strong>. Swiss banks lend on the property price only; fees cannot be financed by the mortgage. This is invested capital with opportunity cost.
+    </td>
+</tr>
+
+<tr class="computed">
+    <td>
+        Total investment
+    </td>
+    <td>
+        <span id="totalInvestment">-</span> CHF
+    </td>
+    <td>
+        Price + buying fees.
     </td>
 </tr>
 
@@ -406,7 +672,7 @@
 
 <tr class="important-row">
     <td>
-        Annual stock market return (if down payment invested instead)
+        Annual stock market return (if own funds invested instead)
     </td>
     <td>
         <input type="number" class="percent" value="5.5" step=0.5 id="stockReturn"> %
@@ -421,7 +687,7 @@
         Monthly market rent (same flat, utilities excluded)
     </td>
     <td>
-        <input type="number" value="1600" step=100 id="monthlyRent"> CHF
+        <input type="text" inputmode="decimal" class="money" value="1600" id="monthlyRent"> CHF
     </td>
     <td>
         Single rent input used for both scenarios: what you pay if renting, and what the property earns if rented out.
@@ -432,44 +698,32 @@
     <td colspan="3">📍 Property Rental (Investment Case)</td>
 </tr>
 
-<tr>
+<tr class="computed">
     <td>
-        Monthly rental income used in ROI
-    </td>
-    <td>
-        <span id="monthlyRentalIncomeUsed">-</span> CHF
-    </td>
-    <td>
-        Same as monthly market rent above (utilities excluded).
-    </td>
-</tr>
-
-<tr>
-    <td>
-        Yearly rental income used in ROI
+        Yearly rental income
     </td>
     <td>
         <span id="yearlyRental">-</span> CHF
     </td>
     <td>
-        Gross rent before owner costs. Owner costs are accounted separately below.
+        Monthly market rent × 12, before owner costs.
     </td>
 </tr>
 
 <tr class="important-row">
     <td>
-        Interest of mortgage
+        Mortgage interest rate
     </td>
     <td>
         <input type="number" class="percent" value="2" step=0.1 id="interest"> %
         (<span id="chargeInterest">-</span> CHF)
     </td>
     <td>
-        Secured interest rate with the bank
+        Rate agreed with the bank (fixed or SARON + margin).
     </td>
 </tr>
 
-<tr>
+<tr class="computed">
     <td>
         Mortgage amount
     </td>
@@ -477,17 +731,43 @@
         <span id="mortgage">-</span> CHF
     </td>
     <td>
-        What the bank lends you.
+        What the bank lends you: (100% − down payment %) of the price, fees excluded.
+    </td>
+</tr>
+
+<tr>
+    <td>
+        Gross household income (yearly)
+    </td>
+    <td>
+        <input type="text" inputmode="decimal" class="money" value="150000" id="income"> CHF
+    </td>
+    <td>
+        Used only for the bank affordability check below.
+    </td>
+</tr>
+
+<tr id="affordabilityRow">
+    <td>
+        Affordability (bank rule)
+    </td>
+    <td>
+        <span id="affordabilityRatio">-</span>
+        <div style="font-size: 0.9em; color: #666;"><span id="affordabilityCost">-</span> CHF / year</div>
+    </td>
+    <td>
+        Swiss banks check that theoretical costs stay under ⅓ of gross income: 5% notional interest on the mortgage + 1% of the price for maintenance + amortisation of the part above ⅔ of the price within 15 years. <span id="affordabilityNeeded"></span><br>
+        For a property bought to rent out, banks also count the rental income, so this check is mostly for a home you live in.
     </td>
 </tr>
 
 <tr class="section-header">
-    <td colspan="3">💰 Annual Costs (for detailed ROI breakdown)</td>
+    <td colspan="3">💰 Annual Costs &amp; Taxes</td>
 </tr>
 
 <tr class="important-row">
     <td>
-        Operating expenses in % of purchase price
+        Operating expenses in % of price
     </td>
     <td>
         <input type="number" class="percent" value="1.0" step=0.5 id="operatingExpensePercent"> %
@@ -500,7 +780,7 @@
 
 <tr>
     <td>
-        Property tax in ‰ of property price
+        Property tax in ‰ of price
     </td>
     <td>
         <input type="number" class="percent" value="1.5" step=0.1 id="propertyTax"> ‰
@@ -514,92 +794,127 @@
 
 <tr>
     <td>
-        Taxable rental return
+        Taxable rental income
     </td>
     <td>
         <span id="taxableRentalValue">-</span> CHF
         <div style="margin-top:0.5em;">
         <input type="checkbox" value="checked" id="liveHere" style="width:1em;display: inline-block;">I will live here
         </div>
+        <div style="margin-top:0.3em;">
+        <input type="checkbox" value="checked" id="oldBuilding" style="width:1em;display: inline-block;">Building &gt; 20 years old
+        </div>
+        <div style="margin-top:0.3em;">
+        <select id="taxRegime">
+            <option value="2029" selected>From 2029: no imputed rental value</option>
+            <option value="current">Until 2028: imputed rental value</option>
+        </select>
+        </div>
+        <div style="margin-top:0.3em; font-size: 0.9em; color: #666;">
+        Maintenance deduction: <span id="maintenanceDeduction">-</span> CHF (<span id="maintenanceDeductionMethod">-</span>)
+        </div>
     </td>
     <td>
-        The net yearly rental return − (interest + 10% of rental value). <br>
-        If you live in the property, taxable value is reduced (~70% of real). <a href="https://www.financescout24.ch/fr/hypotheque/hypotheque-et-impots">More info</a>
+        Rental income − mortgage interest − maintenance deduction. <br>
+        Maintenance deduction (Vaud rules, RDFIP): the higher of a flat rate or your actual costs. Flat rate is 10% of gross rents for a rented building (20% if &gt; 20 years old); 20% of rental value if you live there (30% if &gt; 20 years old). <br>
+        Actual costs here = operating expenses above, which is optimistic: depreciation reserves are not deductible. <br>
+        <strong>If you live in the property:</strong> until 2028 you are taxed on an imputed rental value (~70% of market rent), minus interest and maintenance. From 2029 (vote of 28 Sept 2025) the imputed rental value, the interest deduction and the maintenance deduction all disappear for your own home, so taxable income is zero. First-time buyers keep a limited, decreasing interest deduction for 10 years, not modelled here. <br>
+        A rented-out property is taxed the same way in both regimes. A negative result reduces your other taxable income. <a href="https://www.ubs.com/ch/de/services/guide/mortgages-and-financing/articles/imputed-rental-value-abolition-impact-on-renovations.html">More info</a>
     </td>
 </tr>
 
 <tr>
     <td>
-        Taxes on rental return
+        Marginal income tax rate
     </td>
     <td>
         <input type="number" class="percent" value="20" step=1 id="taxesRental"> %
         (<span id="taxesRentalValue">-</span> CHF)
     </td>
     <td>
-        Your estimated income tax rate on rental returns.
+        Combined federal + cantonal + communal rate on your last francs of income.
     </td>
 </tr>
 
 <tr class="section-header">
-    <td colspan="3">📈 Detailed ROI Breakdown (for reference; main decision above)</td>
+    <td colspan="3">📈 Return as a Rental Investment</td>
 </tr>
 
 <tr class="result">
     <td>
-        Gross return on investment
+        Gross yield
     </td>
     <td>
-        <span id="grossReturnValue">-</span> %
+        <span id="grossYield">-</span> %
     </td>
     <td>
-        Rental income / down payment (before costs)
+        Rental income / total investment, as if bought without a mortgage. The standard market figure, comparable with listings and public reports.
     </td>
-</tr>
-
-<tr>
-    <td>
-        Return after operating & property expenses
-    </td>
-    <td>
-        <span id="intermediaryReturnValue">-</span> %
-    </td>
-    <td>
-        Expressed in percent of down payment
-    </td>
-</tr>
-
-<tr>
-    <td>
-        Annual mortgage interest in % of down payment
-    </td>
-    <td>
-        <span id="chargeInterestPercent">-</span> %
-    </td>
-    <td></td>
 </tr>
 
 <tr class="result">
     <td>
-        Net return after interest & expenses
+        Net yield
+    </td>
+    <td>
+        <span id="netYield">-</span> %
+    </td>
+    <td>
+        (Rental income − operating expenses − property tax) / total investment. Return if bought without a mortgage, before income tax.
+    </td>
+</tr>
+
+<tr>
+    <td colspan="3" id="leverageCheck" style="padding: 0.6em; font-size: 0.9em;">
+        -
+    </td>
+</tr>
+
+<tr class="computed">
+    <td>
+        Cash flow before income tax
+    </td>
+    <td>
+        <span id="cashFlow">-</span> CHF / year
+    </td>
+    <td>
+        Rental income − operating expenses − property tax − mortgage interest. Mortgage repayments are not a cost: they move money into the property.
+    </td>
+</tr>
+
+<tr class="result">
+    <td>
+        Return on own funds before income tax
     </td>
     <td>
         <span id="netReturnBeforeTaxes">-</span> %
     </td>
     <td>
-        Expressed in percent of down payment
+        Cash flow / own funds (also called cash-on-cash return). Compare it with the stock market return above.
+    </td>
+</tr>
+
+<tr class="computed">
+    <td>
+        Income tax on rental income
+    </td>
+    <td>
+        <span id="incomeTaxDisplay">-</span> CHF / year
+    </td>
+    <td>
+        Taxable rental income × marginal rate. Negative means a tax saving on your other income.
     </td>
 </tr>
 
 <tr class="result" style="background-color:#348581">
     <td>
-        <strong>Net return after all costs & taxes</strong>
+        <strong>Return on own funds after income tax</strong>
     </td>
     <td>
         <strong><span id="netReturn">-</span> %</strong>
     </td>
     <td>
-        <strong>ROI from rental property investment (before comparing to buying scenario above)</strong>
+        <strong>What your own money earns each year from rent, all costs and taxes paid.</strong>
     </td>
 </tr>
 
@@ -617,7 +932,7 @@
 
 <tr>
     <td>
-        Yearly property appreciation in % of purchase price
+        Yearly property appreciation in % of price
     </td>
     <td>
         <input type="number" class="percent" value="1" step=0.1 id="speculativeAppreciation"> %
@@ -630,7 +945,7 @@
 
 <tr class="result">
     <td>
-        Net return INCLUDING appreciation
+        Return on own funds including appreciation
     </td>
     <td>
         <span id="netReturnWithAppreciation">-</span> %
@@ -644,9 +959,10 @@
 </table>
 
 <div class="footer-note">
-    <strong>Methodology:</strong> Buying vs. Renting compares the true monthly cost of ownership (mortgage, maintenance, taxes, minus rental income) vs. renting (monthly rent, minus your stock returns on the down payment). The net ROI figures below are for detailed reference but should not be your only decision factor—the cost comparison above is what matters financially.
+    <strong>Methodology:</strong> Buying vs. Renting compares the monthly cost of owning (mortgage interest, operating expenses, property tax) with renting (rent minus the stock return your own funds would earn). Mortgage repayments are not counted: they are savings, not a cost. Income tax is left out of that comparison. The break-even price is the price at which both are equal: annual rent / (interest rate × mortgage share + operating expenses + property tax + stock return × own-funds share). The same threshold applies to a rental investment: at that price, the return on own funds before income tax equals the stock market return.
     <br><br>
-    <strong>Tax note (Switzerland):</strong> A reform around 2029 may remove imputed rental value for owner-occupied homes and adjust related deductions (interest/maintenance). Treat tax-dependent outputs as indicative.
+    <strong>Tax note (Switzerland):</strong> Voters approved the end of the imputed rental value on 28 September 2025; it takes effect in 2029. Owner-occupied homes then lose the interest and maintenance deductions too. Rented-out property keeps the current rules. Tax figures here follow Vaud practice and are indicative. <br><br>
+    <strong>Limits:</strong> this is a one-year snapshot. Rent increases, interest-rate changes, the holding period (fees are lost upfront) and the higher risk of stocks compared with rent are not modelled.
 </div>
 
 <p style="color: #666; font-size: 0.9em;">Batiste Bieler, 2026. Updated for financial decision-making. <a href="https://github.com/batiste/...">GitHub</a></p>
@@ -656,8 +972,13 @@
     function get(id) {
         return document.querySelector('#' + id)
     }
-    function getValue(id, type = "int") {
-        return parseFloat(get(id).value, 10)
+    // Accepts "1'800'000", "1’800’000", "1 800 000" or plain numbers.
+    function parseNumber(text) {
+        const n = parseFloat(String(text).replace(/[^\d.\-]/g, ''))
+        return isNaN(n) ? 0 : n
+    }
+    function getValue(id) {
+        return parseNumber(get(id).value)
     }
     function setInner(id, value) {
         get(id).innerHTML = value
@@ -665,80 +986,158 @@
     function round1Dec(num) {
         return Math.round(num * 10) / 10
     }
-    function formatCHF(num) {
-        return Math.round(num).toLocaleString('de-CH') + ' CHF'
+    // Swiss thousand separator: 1’800’000
+    function fmt(num) {
+        return Math.round(num).toLocaleString('de-CH')
     }
+    function formatCHF(num) {
+        return fmt(num) + ' CHF'
+    }
+    function pct(ratio, digits = 2) {
+        return (ratio * 100).toLocaleString('de-CH', { maximumFractionDigits: digits }) + '%'
+    }
+    function fmtShort(num) {
+        if (Math.abs(num) >= 1e6) return (num / 1e6).toLocaleString('de-CH', { maximumFractionDigits: 2 }) + 'M'
+        if (Math.abs(num) >= 1e3) return (num / 1e3).toLocaleString('de-CH', { maximumFractionDigits: 0 }) + 'k'
+        return fmt(num)
+    }
+
+    // Money inputs are text fields so they can show separators; reformat on blur.
+    function formatMoneyInputs() {
+        document.querySelectorAll('input.money').forEach(function(el) {
+            el.value = fmt(parseNumber(el.value))
+        })
+    }
+
+    // Floating summary: only when the top results are scrolled out of view.
+    let hasResults = false
+    let topResultsVisible = true
+    let floatingDismissed = false
+    function updateFloatingSummary() {
+        get('floatingSummary').style.display =
+            hasResults && !topResultsVisible && !floatingDismissed ? 'block' : 'none'
+    }
+
+    // Latest chart state, read by the hover handler.
+    let chartState = null
 
     function recalculate() {
         // ===== INPUT PARAMETERS =====
-        let objectPrice = getValue('price')
+        const objectPrice = getValue('price')
         const feesPercent = getValue('buyingFees') / 100.0
-        const feesValue = (feesPercent * objectPrice)
-        setInner('feesValue', Math.round(feesValue))
+        const feesValue = feesPercent * objectPrice
+        setInner('feesValue', fmt(feesValue))
 
-        const price = objectPrice + feesValue
+        // Total investment = price + fees. The bank lends on the price only:
+        // fees must be paid from own funds, on top of the down payment.
+        const totalInvestment = objectPrice + feesValue
+        setInner('totalInvestment', fmt(totalInvestment))
         const downPaymentPercent = getValue('downPayment') / 100.0
-        const downPayment = Math.round(downPaymentPercent * price)
+        const mortgage = Math.round((1 - downPaymentPercent) * objectPrice)
+        const downPayment = Math.round(totalInvestment - mortgage)
 
-        setInner('downPaymentReal', Math.round(downPayment).toLocaleString('de-CH'))
+        setInner('downPaymentReal', fmt(downPayment))
+        setInner('mortgage', fmt(mortgage))
 
-        const mortgage = Math.round((1 - downPaymentPercent) * price)
-        setInner('mortgage', Math.round(mortgage).toLocaleString('de-CH'))
+        // Bank affordability rule: 5% notional interest + 1% maintenance
+        // + amortisation of the part above 2/3 of the price within 15 years,
+        // all below 1/3 of gross income.
+        const income = getValue('income')
+        const affordCost = 0.05 * mortgage + 0.01 * objectPrice
+            + Math.max(0, mortgage - objectPrice * 2 / 3) / 15
+        setInner('affordabilityCost', fmt(affordCost))
+        if (income > 0) {
+            const ratio = affordCost / income
+            const ok = ratio <= 1 / 3
+            const label = `${pct(ratio, 0)} of income ${ok ? '✓ within ⅓' : '✗ above ⅓'}`
+            setInner('affordabilityRatio', `<span class="${ok ? 'afford-ok' : 'afford-ko'}">${label}</span>`)
+            setInner('affordabilityTop', `Affordability (bank rule): <span class="${ok ? 'afford-ok' : 'afford-ko'}">${label}</span>`)
+        } else {
+            setInner('affordabilityRatio', 'Enter your income')
+            setInner('affordabilityTop', 'Affordability: enter your income below')
+        }
+        setInner('affordabilityNeeded', `Minimum income for this purchase: <strong>${formatCHF(affordCost * 3)}</strong>.`)
 
         const monthlyRent = getValue('monthlyRent')
         const yearlyRental = monthlyRent * 12
-        setInner('monthlyRentalIncomeUsed', Math.round(monthlyRent).toLocaleString('de-CH'))
-        setInner('yearlyRental', Math.round(yearlyRental))
+        setInner('yearlyRental', fmt(yearlyRental))
 
         const operatingExpensePercent = getValue('operatingExpensePercent') / 100.0
         const operatingExpense = Math.round(objectPrice * operatingExpensePercent)
-        setInner('operatingExpense', Math.round(operatingExpense).toLocaleString('de-CH'))
+        setInner('operatingExpense', fmt(operatingExpense))
 
         const interest = getValue('interest') / 100.0
         const chargeInterest = interest * mortgage
-        setInner('chargeInterest', Math.round(chargeInterest).toLocaleString('de-CH'))
+        setInner('chargeInterest', fmt(chargeInterest))
 
         const propertyTax = getValue('propertyTax') / 1000.0
         const propertyTaxValue = Math.round(propertyTax * objectPrice)
-        setInner('propertyTaxValue', Math.round(propertyTaxValue).toLocaleString('de-CH'))
+        setInner('propertyTaxValue', fmt(propertyTaxValue))
 
+        const stockReturn = getValue('stockReturn') / 100.0
+        const appreciation = getValue('speculativeAppreciation') / 100.0
         const taxesRental = getValue('taxesRental') / 100.0
 
-        let taxableRentalValue = (yearlyRental * 0.9) - chargeInterest
-        if (get('liveHere').checked) {
-            taxableRentalValue = taxableRentalValue * 0.7
-        }
+        // Taxable income (Vaud rules): income − interest − maintenance deduction.
+        // Maintenance deduction = max(flat rate, actual costs).
+        // Flat rate: rented 10% of gross rents (20% if > 20 years old),
+        // owner-occupied 20% of rental value (30% if > 20 years old).
+        const liveHere = get('liveHere').checked
+        const oldBuilding = get('oldBuilding').checked
+        // From 2029, an owner-occupied home is out of income tax entirely:
+        // no imputed rental value, no interest or maintenance deduction.
+        const noOwnHomeTax = liveHere && get('taxRegime').value === '2029'
+        const taxedIncome = liveHere ? yearlyRental * 0.7 : yearlyRental
+        const flatRate = (liveHere ? 0.2 : 0.1) + (oldBuilding ? 0.1 : 0)
+        const flatDeduction = taxedIncome * flatRate
+        const maintenanceDeduction = noOwnHomeTax ? 0 : Math.max(flatDeduction, operatingExpense)
+        setInner('maintenanceDeduction', fmt(maintenanceDeduction))
+        setInner('maintenanceDeductionMethod', noOwnHomeTax
+            ? 'none from 2029'
+            : flatDeduction >= operatingExpense
+                ? `flat ${Math.round(flatRate * 100)}%`
+                : 'actual costs')
 
-        setInner('taxableRentalValue', Math.round(taxableRentalValue))
+        const taxableRentalValue = noOwnHomeTax ? 0 : taxedIncome - maintenanceDeduction - chargeInterest
+        setInner('taxableRentalValue', fmt(taxableRentalValue))
         const taxesRentalValue = Math.round(taxesRental * taxableRentalValue)
-        setInner('taxesRentalValue', Math.round(taxesRentalValue))
+        setInner('taxesRentalValue', fmt(taxesRentalValue))
 
         // ===== BUYING vs RENTING COMPARISON (Main Decision) =====
 
-        // BUYING SCENARIO (monthly)
-        // Principal repayment is equity transfer, not a cost.
-        // Real ownership cost = interest + maintenance + property tax.
-        // Opportunity cost is accounted once on the renting side to avoid double counting.
+        // BUYING: interest + operating expenses + property tax.
+        // Principal repayment is savings, not a cost.
+        // Opportunity cost is accounted once, on the renting side.
         const monthlyInterest = chargeInterest / 12
         const monthlyMaintenance = operatingExpense / 12
         const monthlyPropertyTaxPayment = propertyTaxValue / 12
-        const monthlyGrossCostBuying = monthlyInterest + monthlyMaintenance + monthlyPropertyTaxPayment
-        const monthlyRealCostBuying = monthlyGrossCostBuying
+        const monthlyRealCostBuying = monthlyInterest + monthlyMaintenance + monthlyPropertyTaxPayment
 
         setInner('monthlyMortgage', formatCHF(monthlyInterest))
         setInner('monthlyMaintenance', formatCHF(monthlyMaintenance))
         setInner('monthlyPropertyTax', formatCHF(monthlyPropertyTaxPayment))
-        setInner('monthlyGrossCost', formatCHF(monthlyGrossCostBuying))
-        setInner('monthlyOpportunityCost', 'included in renting side')
         setInner('monthlyRealCostBuying', formatCHF(monthlyRealCostBuying))
 
-        // RENTING SCENARIO (monthly)
-        const monthlyStockReturnBenefit = (downPayment * getValue('stockReturn') / 100.0) / 12
+        // RENTING: rent − stock return on the own funds you did not put in the property.
+        const monthlyStockReturnBenefit = (downPayment * stockReturn) / 12
         const monthlyRealCostRenting = monthlyRent - monthlyStockReturnBenefit
 
         setInner('monthlyRentDisplay', formatCHF(monthlyRent))
         setInner('monthlyStockReturns', '− ' + formatCHF(monthlyStockReturnBenefit))
         setInner('monthlyRealCostRenting', formatCHF(monthlyRealCostRenting))
+
+        // ===== BREAK-EVEN =====
+        // Yearly cost of owning, as a share of the price:
+        //   interest × mortgage share + operating expenses + property tax
+        //   + stock return × own-funds share (down payment + fees).
+        // Owning and renting cost the same when rent = userCost × price.
+        const costInterest = interest * (1 - downPaymentPercent)
+        const costOpportunity = stockReturn * (downPaymentPercent + feesPercent)
+        const userCost = costInterest + operatingExpensePercent + propertyTax + costOpportunity
+        const userCostAppr = userCost - appreciation
+        const breakevenPrice = userCost > 0 ? yearlyRental / userCost : Infinity
+        const breakevenPriceAppr = userCostAppr > 0 ? yearlyRental / userCostAppr : Infinity
+        const breakevenRent = userCost * objectPrice / 12
 
         // VERDICT
         const delta = monthlyRealCostRenting - monthlyRealCostBuying // Positive = buying is cheaper
@@ -746,12 +1145,13 @@
         const comparisonResults = get('comparisonResults')
         const buyingBox = get('buyingBox')
         const rentingBox = get('rentingBox')
-        const floatingSummary = get('floatingSummary')
+        const breakevenBox = get('breakevenBox')
 
-        if (monthlyRent > 0) {
+        if (monthlyRent > 0 && objectPrice > 0 && userCost > 0) {
             comparisonResults.style.display = 'grid'
             verdictBox.style.display = 'block'
-            floatingSummary.style.display = 'block'
+            hasResults = true
+            breakevenBox.style.display = 'block'
 
             // Reset visual states
             buyingBox.classList.remove('winner')
@@ -761,19 +1161,20 @@
             verdictBox.style.borderLeft = ''
             get('floatingBuyingCost').innerText = formatCHF(monthlyRealCostBuying)
             get('floatingRentingCost').innerText = formatCHF(monthlyRealCostRenting)
+            get('floatingBreakeven').innerText = formatCHF(breakevenPrice)
 
             if (delta > 50) { // Buying is clearly better (more than 50 CHF/month difference)
                 verdictBox.classList.add('buying-wins')
                 buyingBox.classList.add('winner')
                 get('verdictTitle').innerText = '✓ BUYING IS BETTER'
-                get('verdictText').innerText = `Monthly savings: ${formatCHF(Math.abs(delta))} per month vs renting`
+                get('verdictText').innerText = `Buying saves ${formatCHF(Math.abs(delta))} per month`
                 get('floatingVerdict').innerText = `Buying better by ${formatCHF(Math.abs(delta))} / month`
             } else if (delta < -50) { // Renting is clearly better
                 rentingBox.classList.add('winner')
                 verdictBox.style.backgroundColor = '#f5f5f5'
                 verdictBox.style.borderLeft = '4px solid #9e9e9e'
                 get('verdictTitle').innerText = '✓ RENTING IS BETTER'
-                get('verdictText').innerText = `Monthly savings: ${formatCHF(Math.abs(delta))} per month vs buying`
+                get('verdictText').innerText = `Renting saves ${formatCHF(Math.abs(delta))} per month`
                 get('floatingVerdict').innerText = `Renting better by ${formatCHF(Math.abs(delta))} / month`
             } else {
                 verdictBox.style.backgroundColor = '#fff3cd'
@@ -782,65 +1183,356 @@
                 get('verdictText').innerText = `Difference: ${formatCHF(Math.abs(delta))} per month. Other factors (stability, lifestyle, location) matter more.`
                 get('floatingVerdict').innerText = `Almost equal: ${formatCHF(Math.abs(delta))} / month`
             }
+
+            // Break-even tiles
+            const priceGap = objectPrice / breakevenPrice - 1
+            setInner('breakevenPrice', formatCHF(breakevenPrice))
+            setInner('breakevenPriceSub', Math.abs(priceGap) < 0.01
+                ? 'Your price is at break-even.'
+                : `Your price is ${pct(Math.abs(priceGap), 0)} ${priceGap > 0 ? 'above' : 'below'} it.`)
+
+            const rentGap = monthlyRent / breakevenRent - 1
+            setInner('breakevenRent', formatCHF(breakevenRent) + ' / month')
+            setInner('breakevenRentSub', Math.abs(rentGap) < 0.01
+                ? 'Market rent is at break-even.'
+                : `Market rent is ${pct(Math.abs(rentGap), 0)} ${rentGap > 0 ? 'above' : 'below'} it.`)
+
+            const ratio = objectPrice / yearlyRental
+            setInner('priceToRent', ratio.toLocaleString('de-CH', { maximumFractionDigits: 1 }) + '×')
+            setInner('priceToRentSub', `Price / yearly rent. Break-even: ${(1 / userCost).toLocaleString('de-CH', { maximumFractionDigits: 1 })}×; above it, renting wins.`)
+
+            setInner('userCostNote', `Owning costs <strong>${pct(userCost)}</strong> of the price per year: ` +
+                `mortgage interest ${pct(costInterest)} + operating expenses ${pct(operatingExpensePercent)} + ` +
+                `property tax ${pct(propertyTax)} + forgone stock return on own funds ${pct(costOpportunity)}. ` +
+                `The same break-even applies to a rental investment: at that price, the return on own funds before income tax equals the stock return.`)
+
+            const apprNote = get('appreciationNote')
+            if (appreciation > 0) {
+                apprNote.style.display = 'block'
+                apprNote.innerHTML = isFinite(breakevenPriceAppr)
+                    ? `If you also count ${pct(appreciation)} yearly appreciation, owning costs ${pct(userCostAppr)} per year and the break-even price rises to <strong>${formatCHF(breakevenPriceAppr)}</strong> (speculative).`
+                    : `If you also count ${pct(appreciation)} yearly appreciation, it covers all costs of owning: buying wins at any price (speculative).`
+            } else {
+                apprNote.style.display = 'none'
+            }
+            get('legendAppreciation').style.display = appreciation > 0 ? '' : 'none'
+
+            chartState = {
+                price: objectPrice,
+                rentM: monthlyRent,
+                userCost: userCost,
+                userCostAppr: appreciation > 0 ? userCostAppr : null,
+                breakeven: breakevenPrice,
+                breakevenAppr: appreciation > 0 ? breakevenPriceAppr : null,
+            }
+            drawChart()
         } else {
             comparisonResults.style.display = 'none'
             verdictBox.style.display = 'none'
-            floatingSummary.style.display = 'none'
+            hasResults = false
+            breakevenBox.style.display = 'none'
+            chartState = null
         }
 
-        // ===== LEGACY ROI CALCULATIONS (for reference) =====
+        // ===== YIELDS (no mortgage: market-standard figures) =====
+        const netOperatingIncome = yearlyRental - operatingExpense - propertyTaxValue
+        const grossYield = yearlyRental / totalInvestment
+        const netYield = netOperatingIncome / totalInvestment
+        setInner('grossYield', round1Dec(grossYield * 100))
+        setInner('netYield', round1Dec(netYield * 100))
 
-        const grossReturnValuePercent = yearlyRental / downPayment
-        const grossReturnValue = round1Dec(grossReturnValuePercent * 100)
-        setInner('grossReturnValue', grossReturnValue)
+        const leverageCheck = get('leverageCheck')
+        if (mortgage <= 0) {
+            leverageCheck.innerHTML = 'No mortgage: the return on own funds equals the net yield.'
+            leverageCheck.style.background = '#f5f5f5'
+            leverageCheck.style.color = '#555'
+        } else if (netYield > interest) {
+            leverageCheck.innerHTML = `<strong>Positive leverage:</strong> the property earns ${round1Dec(netYield * 100)}% net, more than the ${round1Dec(interest * 100)}% mortgage rate. Borrowing increases the return on your own funds (and your risk).`
+            leverageCheck.style.background = '#e8f5e9'
+            leverageCheck.style.color = '#1b5e20'
+        } else {
+            leverageCheck.innerHTML = `<strong>Negative leverage:</strong> the property earns ${round1Dec(netYield * 100)}% net, less than the ${round1Dec(interest * 100)}% mortgage rate. Every franc borrowed reduces the return on your own funds.`
+            leverageCheck.style.background = '#fff1f1'
+            leverageCheck.style.color = '#8a1c1c'
+        }
 
-        const intermediaryReturnValue = grossReturnValuePercent - (operatingExpense / downPayment)
-        setInner('intermediaryReturnValue', round1Dec(intermediaryReturnValue * 100))
+        // ===== RETURN ON OWN FUNDS (with mortgage) =====
+        const cashFlow = netOperatingIncome - chargeInterest
+        setInner('cashFlow', fmt(cashFlow))
 
-        const chargeInterestPercent = chargeInterest / downPayment
-        setInner('chargeInterestPercent', round1Dec(chargeInterestPercent * 100))
-
-        const netReturnBeforeTaxes = intermediaryReturnValue - chargeInterestPercent
+        const netReturnBeforeTaxes = cashFlow / downPayment
         setInner('netReturnBeforeTaxes', round1Dec(netReturnBeforeTaxes * 100))
 
-        const netReturn = netReturnBeforeTaxes - (propertyTaxValue / downPayment) - (taxesRentalValue / downPayment)
+        setInner('incomeTaxDisplay', fmt(taxesRentalValue))
+        const netReturn = (cashFlow - taxesRentalValue) / downPayment
         setInner('netReturn', round1Dec(netReturn * 100))
 
-        const speculativeAppreciation = getValue('speculativeAppreciation') / 100.0
-        const speculativeAppreciationValue = Math.round(speculativeAppreciation * objectPrice)
-        setInner('speculativeAppreciationValue', Math.round(speculativeAppreciationValue).toLocaleString('de-CH'))
+        const speculativeAppreciationValue = Math.round(appreciation * objectPrice)
+        setInner('speculativeAppreciationValue', fmt(speculativeAppreciationValue))
 
         const netReturnWithAppreciation = netReturn + (speculativeAppreciationValue / downPayment)
         setInner('netReturnWithAppreciation', round1Dec(netReturnWithAppreciation * 100))
     }
 
-    // Run immediately on page load
-    recalculate()
+    // ===== CHART: monthly cost of owning vs rent, by property price =====
+    const CHART = { w: 800, h: 300, l: 64, r: 16, t: 28, b: 36 }
 
-    // Recalculate on input change
-    setInterval(function() {
+    function niceStep(max, count) {
+        const raw = max / count
+        const mag = Math.pow(10, Math.floor(Math.log10(raw)))
+        const norm = raw / mag
+        const step = norm <= 1 ? 1 : norm <= 2 ? 2 : norm <= 2.5 ? 2.5 : norm <= 5 ? 5 : 10
+        return step * mag
+    }
+
+    function chartScales(st) {
+        const ref = Math.max(st.price, st.breakeven)
+        let span = ref
+        if (st.breakevenAppr && isFinite(st.breakevenAppr) && st.breakevenAppr < ref * 2) {
+            span = Math.max(span, st.breakevenAppr)
+        }
+        const xStep = niceStep(span * 1.3, 5)
+        const xMax = Math.ceil(span * 1.3 / xStep) * xStep
+        const yRef = Math.max(st.rentM, st.userCost * st.price / 12)
+        const yStep = niceStep(yRef * 1.5, 4)
+        const yMax = Math.ceil(yRef * 1.5 / yStep) * yStep
+        const pw = CHART.w - CHART.l - CHART.r
+        const ph = CHART.h - CHART.t - CHART.b
+        return {
+            xMax, yMax, xStep, yStep,
+            x: v => CHART.l + v / xMax * pw,
+            y: v => CHART.t + ph - v / yMax * ph,
+            px: px => (px - CHART.l) / pw * xMax,
+        }
+    }
+
+    function drawChart() {
+        const st = chartState
+        const svg = get('breakevenChart')
+        const sc = chartScales(st)
+        const { l, t } = CHART
+        const right = CHART.w - CHART.r
+        const bottom = CHART.h - CHART.b
+        const parts = []
+
+        // Regions either side of the break-even price
+        const bx = Math.min(sc.x(st.breakeven), right)
+        parts.push(`<rect x="${l}" y="${t}" width="${bx - l}" height="${bottom - t}" fill="#2e7d32" fill-opacity="0.06"/>`)
+        if (bx < right) {
+            parts.push(`<rect x="${bx}" y="${t}" width="${right - bx}" height="${bottom - t}" fill="#000" fill-opacity="0.035"/>`)
+        }
+        parts.push(`<text x="${l + 8}" y="${t + 16}">Buying cheaper</text>`)
+        if (right - bx > 110) {
+            parts.push(`<text x="${right - 8}" y="${t + 16}" text-anchor="end">Renting cheaper</text>`)
+        }
+
+        // Grid and axes
+        for (let v = 0; v <= sc.yMax + 1e-6; v += sc.yStep) {
+            const y = sc.y(v)
+            parts.push(`<line x1="${l}" x2="${right}" y1="${y}" y2="${y}" stroke="var(--grid)" stroke-width="1"/>`)
+            parts.push(`<text x="${l - 8}" y="${y + 4}" text-anchor="end">${fmt(v)}</text>`)
+        }
+        for (let v = 0; v <= sc.xMax + 1e-6; v += sc.xStep) {
+            parts.push(`<text x="${sc.x(v)}" y="${bottom + 18}" text-anchor="middle">${fmtShort(v)}</text>`)
+        }
+        parts.push(`<text x="${l}" y="${t - 12}" text-anchor="start">CHF / month</text>`)
+        parts.push(`<text x="${right}" y="${CHART.h - 2}" text-anchor="end">Property price (CHF)</text>`)
+
+        // Lines (clipped to the plot)
+        parts.push(`<clipPath id="plotClip"><rect x="${l}" y="${t}" width="${right - l}" height="${bottom - t}"/></clipPath>`)
+        parts.push(`<g clip-path="url(#plotClip)">`)
+        parts.push(`<line x1="${sc.x(0)}" y1="${sc.y(st.rentM)}" x2="${sc.x(sc.xMax)}" y2="${sc.y(st.rentM)}" stroke="var(--series-2)" stroke-width="2"/>`)
+        if (st.userCostAppr !== null) {
+            const yEnd = Math.max(st.userCostAppr, 0) * sc.xMax / 12
+            parts.push(`<line x1="${sc.x(0)}" y1="${sc.y(0)}" x2="${sc.x(sc.xMax)}" y2="${sc.y(yEnd)}" stroke="var(--series-1)" stroke-width="2" stroke-dasharray="6 4"/>`)
+        }
+        parts.push(`<line x1="${sc.x(0)}" y1="${sc.y(0)}" x2="${sc.x(sc.xMax)}" y2="${sc.y(st.userCost * sc.xMax / 12)}" stroke="var(--series-1)" stroke-width="2"/>`)
+        parts.push(`</g>`)
+
+        // Your price: guide + marker
+        const pxPrice = sc.x(st.price)
+        const pyPrice = sc.y(st.userCost * st.price / 12)
+        if (pxPrice <= right) {
+            parts.push(`<line x1="${pxPrice}" x2="${pxPrice}" y1="${t}" y2="${bottom}" stroke="#999" stroke-width="1" stroke-dasharray="2 3"/>`)
+            parts.push(`<text x="${pxPrice}" y="${bottom - 6}" text-anchor="${pxPrice > right - 60 ? 'end' : 'middle'}" style="fill:#333">Your price</text>`)
+            parts.push(`<circle cx="${pxPrice}" cy="${pyPrice}" r="5" fill="var(--series-1)" stroke="#fff" stroke-width="2"/>`)
+        }
+
+        // Break-even marker
+        if (bx < right) {
+            const by = sc.y(st.rentM)
+            parts.push(`<circle cx="${bx}" cy="${by}" r="5" fill="#004d39" stroke="#fff" stroke-width="2"/>`)
+            // Up-left of the crossing is empty: owning line is below rent there.
+            const leftRoom = bx - l > 150
+            parts.push(`<text x="${leftRoom ? bx - 10 : bx + 10}" y="${by - 10}" text-anchor="${leftRoom ? 'end' : 'start'}" style="fill:#004d39;font-weight:600">Break-even ${fmtShort(st.breakeven)}</text>`)
+        }
+
+        // Hover layer
+        parts.push(`<line id="crosshair" x1="0" x2="0" y1="${t}" y2="${bottom}" stroke="#555" stroke-width="1" visibility="hidden"/>`)
+        parts.push(`<circle id="hoverOwn" r="4" fill="var(--series-1)" stroke="#fff" stroke-width="2" visibility="hidden"/>`)
+        parts.push(`<circle id="hoverRent" r="4" fill="var(--series-2)" stroke="#fff" stroke-width="2" visibility="hidden"/>`)
+        parts.push(`<rect id="hoverTarget" x="${l}" y="${t}" width="${right - l}" height="${bottom - t}" fill="transparent"/>`)
+
+        svg.innerHTML = parts.join('')
+    }
+
+    function onChartHover(evt) {
+        const st = chartState
+        if (!st) return
+        const svg = get('breakevenChart')
+        const box = svg.getBoundingClientRect()
+        const scale = box.width / CHART.w
+        const sc = chartScales(st)
+        const svgX = (evt.clientX - box.left) / scale
+        if (svgX < CHART.l || svgX > CHART.w - CHART.r) return hideChartHover()
+
+        // Snap to a round price
+        const snap = sc.xStep / 10
+        const price = Math.max(0, Math.round(sc.px(svgX) / snap) * snap)
+        const x = sc.x(price)
+        const own = st.userCost * price / 12
+
+        get('crosshair').setAttribute('x1', x)
+        get('crosshair').setAttribute('x2', x)
+        get('crosshair').setAttribute('visibility', 'visible')
+        const ownDot = get('hoverOwn')
+        ownDot.setAttribute('cx', x)
+        ownDot.setAttribute('cy', Math.max(sc.y(own), CHART.t))
+        ownDot.setAttribute('visibility', own <= sc.yMax ? 'visible' : 'hidden')
+        const rentDot = get('hoverRent')
+        rentDot.setAttribute('cx', x)
+        rentDot.setAttribute('cy', sc.y(st.rentM))
+        rentDot.setAttribute('visibility', 'visible')
+
+        const diff = st.rentM - own
+        const lines = [
+            `<strong>Price ${formatCHF(price)}</strong>`,
+            `<i style="background:var(--series-1)"></i>Owning: ${formatCHF(own)} / month`,
+        ]
+        if (st.userCostAppr !== null) {
+            lines.push(`<i style="background:repeating-linear-gradient(90deg,var(--series-1) 0 3px,transparent 3px 5px)"></i>Minus appreciation: ${formatCHF(st.userCostAppr * price / 12)} / month`)
+        }
+        lines.push(`<i style="background:var(--series-2)"></i>Rent: ${formatCHF(st.rentM)} / month`)
+        lines.push(Math.abs(diff) < 1
+            ? 'Break-even'
+            : `${diff > 0 ? 'Buying' : 'Renting'} cheaper by ${formatCHF(Math.abs(diff))} / month`)
+
+        const tip = get('chartTooltip')
+        tip.innerHTML = lines.join('<br>')
+        tip.style.display = 'block'
+        const pxX = x * scale
+        const wrapW = box.width
+        const tipW = tip.offsetWidth
+        tip.style.left = (pxX + 12 + tipW > wrapW ? pxX - 12 - tipW : pxX + 12) + 'px'
+        tip.style.top = (CHART.t * scale) + 'px'
+    }
+
+    function hideChartHover() {
+        ['crosshair', 'hoverOwn', 'hoverRent'].forEach(function(id) {
+            const el = get(id)
+            if (el) el.setAttribute('visibility', 'hidden')
+        })
+        get('chartTooltip').style.display = 'none'
+    }
+
+    get('breakevenChart').addEventListener('pointermove', onChartHover)
+    get('breakevenChart').addEventListener('pointerleave', hideChartHover)
+
+    // Key inputs strip mirrors the table inputs, both ways.
+    const mirrors = document.querySelectorAll('[data-mirror]')
+    function syncMirrorsFromTable() {
+        mirrors.forEach(function(m) {
+            if (m !== document.activeElement) m.value = get(m.dataset.mirror).value
+        })
+    }
+    mirrors.forEach(function(m) {
+        m.addEventListener('input', function() {
+            get(m.dataset.mirror).value = m.value
+        })
+        m.addEventListener('blur', function() {
+            formatMoneyInputs()
+            syncMirrorsFromTable()
+        })
+    })
+
+    // Floating summary visibility
+    const topResults = new Set()
+    const observer = new IntersectionObserver(function(entries) {
+        entries.forEach(function(e) {
+            if (e.isIntersecting) topResults.add(e.target)
+            else topResults.delete(e.target)
+        })
+        topResultsVisible = topResults.size > 0
+        updateFloatingSummary()
+    })
+    ;['comparisonResults', 'verdictBox', 'breakevenBox'].forEach(function(id) {
+        observer.observe(get(id))
+    })
+    get('floatingClose').addEventListener('click', function() {
+        floatingDismissed = true
+        updateFloatingSummary()
+    })
+
+    // Run on load, then on every change. Mirror inputs fire 'input' first
+    // (their own listener copies the value), then this document listener.
+    function onChange() {
         recalculate()
-    }, 500)
+        syncMirrorsFromTable()
+        updateFloatingSummary()
+    }
+    // Shareable link: every table input is saved in the URL hash.
+    const stateFields = document.querySelectorAll('table input[id], table select[id]')
+    function loadStateFromHash() {
+        const params = new URLSearchParams(location.hash.slice(1))
+        stateFields.forEach(function(el) {
+            if (!params.has(el.id)) return
+            const v = params.get(el.id)
+            if (el.type === 'checkbox') el.checked = v === '1'
+            else el.value = v
+        })
+    }
+    function saveStateToHash() {
+        const params = new URLSearchParams()
+        stateFields.forEach(function(el) {
+            params.set(el.id, el.type === 'checkbox' ? (el.checked ? '1' : '0')
+                : el.classList.contains('money') ? String(parseNumber(el.value)) : el.value)
+        })
+        history.replaceState(null, '', '#' + params.toString())
+    }
+    get('copyLink').addEventListener('click', function() {
+        saveStateToHash()
+        const btn = get('copyLink')
+        navigator.clipboard.writeText(location.href).then(function() {
+            btn.textContent = 'Link copied ✓'
+        }, function() {
+            btn.textContent = 'Copy the address bar'
+        })
+        setTimeout(function() { btn.textContent = 'Copy link to this case' }, 2000)
+    })
+    document.addEventListener('input', saveStateToHash)
+    document.addEventListener('change', saveStateToHash)
 
+    // In-page links scroll without replacing the hash (which holds the state).
+    document.querySelectorAll('a[href^="#"]').forEach(function(a) {
+        a.addEventListener('click', function(evt) {
+            const target = document.querySelector(a.getAttribute('href'))
+            if (!target) return
+            evt.preventDefault()
+            target.scrollIntoView({ behavior: 'smooth' })
+        })
+    })
+
+    loadStateFromHash()
+    formatMoneyInputs()
+    onChange()
+    document.addEventListener('input', onChange)
+    document.addEventListener('change', onChange)
+    document.querySelectorAll('input.money').forEach(function(el) {
+        el.addEventListener('blur', formatMoneyInputs)
+    })
+    window.addEventListener('resize', hideChartHover)
 </script>
 
-<script>
-    (function(i, s, o, g, r, a, m) {
-        i['GoogleAnalyticsObject'] = r;
-        i[r] = i[r] || function() {
-            (i[r].q = i[r].q || []).push(arguments)
-        }, i[r].l = 1 * new Date();
-        a = s.createElement(o),
-            m = s.getElementsByTagName(o)[0];
-        a.async = 1;
-        a.src = g;
-        m.parentNode.insertBefore(a, m)
-    })(window, document, 'script', '//www.google-analytics.com/analytics.js', 'ga');
-
-    ga('create', 'UA-1048886-9', 'auto');
-    ga('send', 'pageview');
-
-</script>
 
 </body>
 </html>
