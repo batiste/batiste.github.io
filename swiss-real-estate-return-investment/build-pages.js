@@ -59,6 +59,15 @@ function build(lang) {
     body = body.replace(/<title>[^<]*<\/title>/, () => `<title>${escapeHtml(text('docTitle'))}</title>`)
     body = body.replace(/(<meta name="description" content=")[^"]*/, (_, a) => a + escapeHtml(text('metaDesc')))
     body = replaceOnce(body, `rel="canonical" href="${BASE}"`, `rel="canonical" href="${BASE}${lang}/"`)
+    body = replaceOnce(body, `property="og:url" content="${BASE}"`, `property="og:url" content="${BASE}${lang}/"`)
+    body = body.replace(/(property="og:title" content=")[^"]*/, (_, a) => a + escapeHtml(text('docTitle')))
+    body = body.replace(/(property="og:description" content=")[^"]*/, (_, a) => a + escapeHtml(text('metaDesc')))
+    body = body.replace(/(<script type="application\/ld\+json">)([\s\S]*?)(<\/script>)/, function(_, a, json, z) {
+        const data = Object.assign(JSON.parse(json), {
+            name: text('title'), url: `${BASE}${lang}/`, inLanguage: lang, description: text('metaDesc'),
+        })
+        return a + '\n' + JSON.stringify(data, null, 4) + '\n    ' + z
+    })
     body = replaceOnce(body, '<a href="./" hreflang="en" lang="en" aria-current="page">', '<a href="../" hreflang="en" lang="en">')
     for (const l of ['fr', 'de']) {
         body = replaceOnce(body, `<a href="${l}/" hreflang="${l}" lang="${l}">`,
