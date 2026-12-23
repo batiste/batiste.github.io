@@ -1,11 +1,17 @@
 <!DOCTYPE html>
 <html lang="en">
   <head>
-    <title>Swiss Real Estate: Buy vs Rent + Invest Calculator</title>
+    <title>Swiss Real Estate ROI Calculator: Rental Yield &amp; Buy vs Rent</title>
     <meta charset="utf-8">
-    <meta name="description" content="Swiss real estate calculator: buy vs rent and invest, break-even price for a given rent, rental yield and return on own funds, bank affordability check, Vaud tax rules and the 2029 end of imputed rental value.">
+    <script async src="/ga.js"></script>
+    <meta name="description" content="Free Swiss real estate ROI calculator: gross and net rental yield, return on investment with a mortgage, buy vs rent, break-even price and bank affordability.">
     <meta name="author" content="Batiste Bieler">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="canonical" href="https://batiste.github.io/swiss-real-estate-return-investment/">
+    <link rel="alternate" hreflang="en" href="https://batiste.github.io/swiss-real-estate-return-investment/">
+    <link rel="alternate" hreflang="fr" href="https://batiste.github.io/swiss-real-estate-return-investment/fr/">
+    <link rel="alternate" hreflang="de" href="https://batiste.github.io/swiss-real-estate-return-investment/de/">
+    <link rel="alternate" hreflang="x-default" href="https://batiste.github.io/swiss-real-estate-return-investment/">
     <style>
         * {
             box-sizing: border-box;
@@ -353,6 +359,7 @@
             border-radius: 8px;
         }
 
+        .breakeven h2,
         .breakeven h3 {
             margin-top: 0;
             color: #009879;
@@ -506,16 +513,16 @@
             gap: 2px;
             margin-top: -1.5em;
         }
-        .lang-switch button {
+        .lang-switch a {
             font-size: 0.85em;
             padding: 3px 8px;
             border: 1px solid #cfd8dc;
             border-radius: 4px;
             background: #fff;
             color: #00695c;
-            cursor: pointer;
+            text-decoration: none;
         }
-        .lang-switch button[aria-pressed="true"] {
+        .lang-switch a[aria-current="page"] {
             background: #009879;
             border-color: #009879;
             color: #fff;
@@ -534,14 +541,14 @@
 <body>
 
 <nav class="lang-switch" aria-label="Language">
-    <button type="button" data-lang="en" lang="en">EN</button>
-    <button type="button" data-lang="fr" lang="fr">FR</button>
-    <button type="button" data-lang="de" lang="de">DE</button>
+    <a href="./" hreflang="en" lang="en" aria-current="page">EN</a>
+    <a href="fr/" hreflang="fr" lang="fr">FR</a>
+    <a href="de/" hreflang="de" lang="de">DE</a>
 </nav>
 
-<h1 data-i18n="title">Swiss Real Estate: Buy vs Rent + Invest</h1>
+<h1 data-i18n="title">Swiss Real Estate ROI Calculator</h1>
 
-<p data-i18n="intro"><strong>Financial decision tool</strong> for Swiss property buyers. Compares the true cost of buying vs. renting and investing the down payment in stocks (~5–7% annual return). This accounts for the opportunity cost of capital—the critical factor most calculators ignore.</p>
+<p data-i18n="intro">Calculate the <strong>return on investment (ROI)</strong> of a property in Switzerland: gross yield, net yield and return on your own funds with a mortgage. Then compare <strong>buying with renting</strong> and investing the down payment in stocks (~5–7% annual return), an opportunity cost many calculators ignore.</p>
 
 <div class="key-inputs" aria-label="Key inputs" data-i18n-aria="keyInputsAria">
     <label><span data-i18n="kPrice">Price (CHF)</span>
@@ -562,6 +569,29 @@
     <button type="button" class="key-share" id="copyLink" data-i18n="copyLink">Copy link to this case</button>
     <a class="key-more" href="#parameters" data-i18n="allParams">All parameters ↓</a>
 </div>
+
+<section class="breakeven" id="roiBox">
+    <h2 data-i18n="hRoi">Return on investment (ROI) if you rent it out</h2>
+    <div class="stat-grid">
+        <div class="stat">
+            <div class="stat-label" data-i18n="rGross">Gross yield</div>
+            <div class="stat-value" id="roiGross">-</div>
+            <div class="stat-sub" data-i18n="roiGrossSub">Yearly rent / total investment</div>
+        </div>
+        <div class="stat">
+            <div class="stat-label" data-i18n="rNet">Net yield</div>
+            <div class="stat-value" id="roiNet">-</div>
+            <div class="stat-sub" data-i18n="roiNetSub">After running costs and property tax</div>
+        </div>
+        <div class="stat">
+            <div class="stat-label" data-i18n="roiOwn">ROI on own funds</div>
+            <div class="stat-value" id="roiOwnFunds">-</div>
+            <div class="stat-sub" data-i18n="roiOwnSub">After mortgage interest, before income tax</div>
+        </div>
+    </div>
+</section>
+
+<h2 data-i18n="hBuyRent">Buy vs rent and invest</h2>
 
 <div class="comparison-container" id="comparisonResults" style="display: none;">
     <div class="scenario-box" id="buyingBox">
@@ -943,25 +973,33 @@
 
 </table>
 
+<h2 data-i18n="hHow">How to calculate the ROI of a Swiss property</h2>
+<ul>
+    <li data-i18n="howGross"><strong>Gross yield</strong> = yearly rent / total investment (price + buying fees). Quick to compare between listings, but it ignores all costs.</li>
+    <li data-i18n="howNet"><strong>Net yield</strong> = (yearly rent − operating expenses − property tax) / total investment. This is the return without a mortgage.</li>
+    <li data-i18n="howOwn"><strong>Return on own funds</strong> = (yearly rent − operating expenses − property tax − mortgage interest) / own funds (down payment + fees). This is the ROI on the money you actually put in.</li>
+</ul>
+<p data-i18n="howExample"><strong>Example:</strong> a flat bought for CHF 500'000 with 3% fees, 20% down payment and a 2% mortgage, rented at CHF 1'600 a month. Rent brings in CHF 19'200 a year. Gross yield: 19'200 / 515'000 = 3.7%. After CHF 5'000 of operating expenses and CHF 750 of property tax, net yield: 13'450 / 515'000 = 2.6%. After CHF 8'000 of interest, CHF 5'450 is left on CHF 115'000 of own funds: an ROI of 4.7% before income tax.</p>
+<p data-i18n="howLeverage">A mortgage raises the ROI only when the net yield is higher than the mortgage rate. When it is lower, every franc borrowed reduces your return.</p>
+
 <div class="footer-note" data-i18n="footer"><strong>Methodology:</strong> Buying vs. Renting compares the monthly cost of owning (mortgage interest, operating expenses, property tax) with renting (rent minus the stock return your own funds would earn). Mortgage repayments are not counted: they are savings, not a cost. Income tax is left out of that comparison. The break-even price is the price at which both are equal: annual rent / (interest rate × mortgage share + operating expenses + property tax + stock return × own-funds share). The same threshold applies to a rental investment: at that price, the return on own funds before income tax equals the stock market return.
     <br><br>
     <strong>Tax note (Switzerland):</strong> Voters approved the end of the imputed rental value on 28 September 2025; it takes effect in 2029. Owner-occupied homes then lose the interest and maintenance deductions too. Rented-out property keeps the current rules. Tax figures here follow Vaud practice and are indicative. <br><br>
     <strong>Limits:</strong> this is a one-year snapshot. Rent increases, interest-rate changes, the holding period (fees are lost upfront) and the higher risk of stocks compared with rent are not modelled.</div>
 
-<p style="color: #666; font-size: 0.9em;"><span data-i18n="byline">Batiste Bieler, 2026. Updated for financial decision-making.</span> <a href="https://github.com/batiste/...">GitHub</a></p>
+<p style="color: #666; font-size: 0.9em;"><span data-i18n="byline">Batiste Bieler, 2026. Updated for financial decision-making.</span> <a href="https://github.com/batiste/batiste.github.io">GitHub</a></p>
 
 
 <script src="rates.js"></script>
 <script>
     // ===== I18N =====
     // Static text: elements with data-i18n="key" (innerHTML) or
-    // data-i18n-aria="key" (aria-label). English stays in the HTML and is
-    // read from the page at start-up; FR and DE come from the tables below.
+    // data-i18n-aria="key" (aria-label). English stays in the HTML; FR and DE
+    // come from the tables below. fr/index.html and de/index.html are generated
+    // from this file: run `node build-pages.js` after every change here.
     // Dynamic text: tr(key, ...args), where an entry may be a function.
     const STR = {
         en: {
-            docTitle: 'Swiss Real Estate: Buy vs Rent + Invest Calculator',
-            metaDesc: 'Swiss real estate calculator: buy vs rent and invest, break-even price for a given rent, rental yield and return on own funds, bank affordability check, Vaud tax rules and the 2029 end of imputed rental value.',
             affordLabel: (p, ok) => `${p} of income ${ok ? '✓ within ⅓' : '✗ above ⅓'}`,
             affordTop: (html) => `Affordability (bank rule): ${html}`,
             enterIncome: 'Enter your income',
@@ -1035,10 +1073,22 @@
             rateHint: (date, med, lo, hi) => `SNB, ${date}: median ${med}%. Half of new mortgages between ${lo}% and ${hi}%.`,
         },
         fr: {
-            docTitle: 'Immobilier suisse : acheter ou louer et investir – calculateur',
-            metaDesc: 'Calculateur immobilier suisse : acheter ou louer et investir, prix d’équilibre pour un loyer donné, rendement locatif et rendement des fonds propres, tenue des charges selon les banques, fiscalité vaudoise et fin de la valeur locative en 2029.',
-            title: 'Immobilier suisse : acheter ou louer et investir',
-            intro: '<strong>Outil d’aide à la décision</strong> pour l’achat d’un bien immobilier en Suisse. Compare le coût réel de l’achat avec celui de la location, l’apport étant alors placé en actions (~5–7 % de rendement annuel). Il tient compte du coût d’opportunité du capital, le facteur clé que la plupart des calculateurs ignorent.',
+            docTitle: 'Calculateur de rendement immobilier en Suisse : acheter ou louer',
+            metaDesc: 'Calculateur gratuit de rendement immobilier en Suisse : rendement locatif brut et net, rendement des fonds propres, acheter ou louer, prix d’équilibre et tenue des charges.',
+            title: 'Calculateur de rendement immobilier en Suisse',
+            intro: 'Calculez le <strong>rendement d’un investissement immobilier</strong> en Suisse : rendement brut, rendement net et rendement des fonds propres avec une hypothèque. Comparez ensuite <strong>l’achat et la location</strong>, l’apport étant alors placé en actions (~5–7 % de rendement annuel), un coût d’opportunité que beaucoup de calculateurs ignorent.',
+            hRoi: 'Rendement de l’investissement (ROI) si vous louez le bien',
+            roiGrossSub: 'Loyer annuel / investissement total',
+            roiNetSub: 'Après frais d’exploitation et impôt foncier',
+            roiOwn: 'Rendement des fonds propres',
+            roiOwnSub: 'Après intérêts hypothécaires, avant impôt sur le revenu',
+            hBuyRent: 'Acheter ou louer et investir',
+            hHow: 'Comment calculer le rendement d’un bien immobilier en Suisse',
+            howGross: '<strong>Rendement brut</strong> = loyer annuel / investissement total (prix + frais d’achat). Pratique pour comparer des annonces, mais il ignore toutes les charges.',
+            howNet: '<strong>Rendement net</strong> = (loyer annuel − frais d’exploitation − impôt foncier) / investissement total. C’est le rendement sans hypothèque.',
+            howOwn: '<strong>Rendement des fonds propres</strong> = (loyer annuel − frais d’exploitation − impôt foncier − intérêts hypothécaires) / fonds propres (apport + frais). C’est le rendement de l’argent que vous investissez réellement.',
+            howExample: '<strong>Exemple :</strong> un appartement acheté 500’000 CHF avec 3 % de frais, 20 % d’apport et une hypothèque à 2 %, loué 1’600 CHF par mois. Le loyer rapporte 19’200 CHF par an. Rendement brut : 19’200 / 515’000 = 3,7 %. Après 5’000 CHF de frais d’exploitation et 750 CHF d’impôt foncier, rendement net : 13’450 / 515’000 = 2,6 %. Après 8’000 CHF d’intérêts, il reste 5’450 CHF pour 115’000 CHF de fonds propres : un rendement de 4,7 % avant impôt sur le revenu.',
+            howLeverage: 'Une hypothèque n’augmente le rendement que si le rendement net dépasse le taux hypothécaire. S’il est inférieur, chaque franc emprunté réduit votre rendement.',
             keyInputsAria: 'Paramètres principaux',
             kPrice: 'Prix (CHF)',
             kRent: 'Loyer mensuel (CHF)',
@@ -1226,10 +1276,22 @@
             rateDetails: 'Taux des nouvelles hypothèques annoncés par les banques à la Banque nationale suisse, publiés chaque mois avec environ deux mois de décalage. La médiane est un taux typique, pas le meilleur : un quart des nouvelles hypothèques ont été conclues au taux inférieur indiqué ou en dessous, une bonne offre peut donc battre la médiane. Votre taux dépend du taux d’avance, de votre revenu et du prêteur (banques, assurances, caisses de pension, courtiers) : comparez plusieurs offres et négociez. Une hypothèque SARON suit le taux du marché monétaire : moins chère aujourd’hui, mais elle peut augmenter en cours de contrat. <br>Source : <a href="https://data.snb.ch/fr/topics/ziredev/cube/zikrepro">BNS, taux hypothécaires par produit</a>',
         },
         de: {
-            docTitle: 'Schweizer Immobilien: Kaufen oder Mieten und Anlegen – Rechner',
-            metaDesc: 'Schweizer Immobilienrechner: Kaufen oder Mieten und Anlegen, Break-even-Preis für eine gegebene Miete, Mietrendite und Eigenkapitalrendite, Tragbarkeitsrechnung der Bank, Waadtländer Steuerregeln und Abschaffung des Eigenmietwerts 2029.',
-            title: 'Schweizer Immobilien: Kaufen oder Mieten und Anlegen',
-            intro: '<strong>Entscheidungshilfe</strong> für den Immobilienkauf in der Schweiz. Vergleicht die echten Kosten des Kaufens mit dem Mieten, wobei das Eigenkapital stattdessen in Aktien angelegt wird (~5–7 % Rendite pro Jahr). Berücksichtigt die Opportunitätskosten des Kapitals – den entscheidenden Faktor, den die meisten Rechner ignorieren.',
+            docTitle: 'Immobilien-Renditerechner Schweiz: Mietrendite, Kaufen oder Mieten',
+            metaDesc: 'Kostenloser Renditerechner für Immobilien in der Schweiz: Brutto- und Nettorendite, Eigenkapitalrendite mit Hypothek, Kaufen oder Mieten, Break-even-Preis und Tragbarkeit.',
+            title: 'Immobilien-Renditerechner Schweiz',
+            intro: 'Berechnen Sie die <strong>Rendite einer Immobilie</strong> in der Schweiz: Bruttorendite, Nettorendite und Eigenkapitalrendite mit Hypothek. Vergleichen Sie danach <strong>Kaufen und Mieten</strong>, wobei das Eigenkapital stattdessen in Aktien angelegt wird (~5–7 % Rendite pro Jahr) – Opportunitätskosten, die viele Rechner ignorieren.',
+            hRoi: 'Rendite (ROI) bei Vermietung',
+            roiGrossSub: 'Jahresmiete / Gesamtinvestition',
+            roiNetSub: 'Nach Betriebskosten und Liegenschaftssteuer',
+            roiOwn: 'Eigenkapitalrendite',
+            roiOwnSub: 'Nach Hypothekarzinsen, vor Einkommenssteuer',
+            hBuyRent: 'Kaufen oder Mieten und Anlegen',
+            hHow: 'So berechnen Sie die Rendite einer Immobilie in der Schweiz',
+            howGross: '<strong>Bruttorendite</strong> = Jahresmiete / Gesamtinvestition (Preis + Kaufnebenkosten). Praktisch, um Inserate zu vergleichen, lässt aber alle Kosten ausser Acht.',
+            howNet: '<strong>Nettorendite</strong> = (Jahresmiete − Betriebskosten − Liegenschaftssteuer) / Gesamtinvestition. Das ist die Rendite ohne Hypothek.',
+            howOwn: '<strong>Eigenkapitalrendite</strong> = (Jahresmiete − Betriebskosten − Liegenschaftssteuer − Hypothekarzinsen) / Eigenkapital (Anzahlung + Nebenkosten). Das ist die Rendite auf dem Geld, das Sie tatsächlich einsetzen.',
+            howExample: '<strong>Beispiel:</strong> eine Wohnung für CHF 500’000 mit 3 % Nebenkosten, 20 % Anzahlung und einer Hypothek zu 2 %, vermietet für CHF 1’600 pro Monat. Die Miete bringt CHF 19’200 pro Jahr. Bruttorendite: 19’200 / 515’000 = 3,7 %. Nach CHF 5’000 Betriebskosten und CHF 750 Liegenschaftssteuer beträgt die Nettorendite 13’450 / 515’000 = 2,6 %. Nach CHF 8’000 Zinsen bleiben CHF 5’450 auf CHF 115’000 Eigenkapital: eine Rendite von 4,7 % vor Einkommenssteuer.',
+            howLeverage: 'Eine Hypothek erhöht die Rendite nur, wenn die Nettorendite über dem Hypothekarzins liegt. Liegt sie darunter, senkt jeder geliehene Franken Ihre Rendite.',
             keyInputsAria: 'Wichtigste Eingaben',
             kPrice: 'Preis (CHF)',
             kRent: 'Monatsmiete (CHF)',
@@ -1417,10 +1479,10 @@
             rateDetails: 'Zinsen neuer Hypotheken, von den Banken an die Schweizerische Nationalbank gemeldet, monatlich mit etwa zwei Monaten Verzögerung publiziert. Der Median ist ein typischer Zins, nicht der beste: Ein Viertel der neuen Hypotheken wurde zum tieferen angegebenen Zins oder darunter abgeschlossen; ein gutes Angebot kann den Median also unterbieten. Ihr Zins hängt von der Belehnung, Ihrem Einkommen und dem Kreditgeber ab (Banken, Versicherungen, Pensionskassen, Vermittler): Vergleichen Sie mehrere Angebote und verhandeln Sie. Eine SARON-Hypothek folgt dem Geldmarktzins: heute günstiger, kann aber während der Laufzeit steigen. <br>Quelle: <a href="https://data.snb.ch/de/topics/ziredev/cube/zikrepro">SNB, Hypothekarzinsen nach Produkt</a>',
         },
     }
-    const LANGS = ['en', 'fr', 'de']
-    let lang = 'en'
+    // Each language has its own page; <html lang> says which one this is.
+    const lang = document.documentElement.lang
 
-    // English static text is whatever the HTML holds.
+    // Static text is whatever this page's HTML holds.
     document.querySelectorAll('[data-i18n]').forEach(function(el) {
         if (!(el.dataset.i18n in STR.en)) STR.en[el.dataset.i18n] = el.innerHTML.trim()
     })
@@ -1433,32 +1495,12 @@
         return typeof v === 'function' ? v(...args) : v
     }
 
-    // Saved choice first, then the browser's preferred languages, then English.
-    function detectLang() {
-        try {
-            const saved = localStorage.getItem('lang')
-            if (LANGS.includes(saved)) return saved
-        } catch (e) {}
-        const prefs = navigator.languages || [navigator.language || '']
-        for (const p of prefs) {
-            const code = String(p).slice(0, 2).toLowerCase()
-            if (LANGS.includes(code)) return code
-        }
-        return 'en'
-    }
-
     function applyStaticText() {
-        document.documentElement.lang = lang
-        document.title = tr('docTitle')
-        document.querySelector('meta[name="description"]').setAttribute('content', tr('metaDesc'))
         document.querySelectorAll('[data-i18n]').forEach(function(el) {
             el.innerHTML = tr(el.dataset.i18n)
         })
         document.querySelectorAll('[data-i18n-aria]').forEach(function(el) {
             el.setAttribute('aria-label', tr(el.dataset.i18nAria))
-        })
-        document.querySelectorAll('.lang-switch button').forEach(function(b) {
-            b.setAttribute('aria-pressed', b.dataset.lang === lang ? 'true' : 'false')
         })
         renderCantonTable()
         updateCantonHint()
@@ -1885,6 +1927,12 @@
         const netReturnBeforeTaxes = cashFlow / downPayment
         setInner('netReturnBeforeTaxes', round1Dec(netReturnBeforeTaxes * 100))
 
+        // ROI tiles at the top of the page
+        const roiTile = function(x) { return isFinite(x) ? pct(Math.abs(x) < 0.0005 ? 0 : x, 1) : '-' }
+        setInner('roiGross', roiTile(grossYield))
+        setInner('roiNet', roiTile(netYield))
+        setInner('roiOwnFunds', roiTile(netReturnBeforeTaxes))
+
         setInner('incomeTaxDisplay', fmt(taxesRentalValue))
         const netReturn = (cashFlow - taxesRentalValue) / downPayment
         setInner('netReturn', round1Dec(netReturn * 100))
@@ -2170,16 +2218,12 @@
         else updateCantonHint()
     })
 
-    // Language: detect, then let the switcher change it.
-    lang = detectLang()
     applyStaticText()
-    document.querySelectorAll('.lang-switch button').forEach(function(b) {
-        b.addEventListener('click', function() {
-            lang = b.dataset.lang
-            try { localStorage.setItem('lang', lang) } catch (e) {}
-            applyStaticText()
-            hideChartHover()
-            recalculate()
+    // Keep the current inputs when changing language.
+    document.querySelectorAll('.lang-switch a').forEach(function(a) {
+        a.addEventListener('click', function() {
+            saveStateToHash()
+            a.hash = location.hash
         })
     })
 

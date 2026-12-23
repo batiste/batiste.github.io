@@ -30,8 +30,18 @@
   <priority>0.5</priority>
 </url>
 <url>
-  <loc>https://batiste.github.io/swiss-real-estate-return-investment/index.html</loc>
-  <lastmod>2023-01-15T09:41:01+00:00</lastmod>
+  <loc>https://batiste.github.io/swiss-real-estate-return-investment/</loc>
+  <lastmod>2026-12-23</lastmod>
+  <priority>1.0</priority>
+</url>
+<url>
+  <loc>https://batiste.github.io/swiss-real-estate-return-investment/fr/</loc>
+  <lastmod>2026-12-23</lastmod>
+  <priority>1.0</priority>
+</url>
+<url>
+  <loc>https://batiste.github.io/swiss-real-estate-return-investment/de/</loc>
+  <lastmod>2026-12-23</lastmod>
   <priority>1.0</priority>
 </url>
 
