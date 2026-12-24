@@ -641,6 +641,7 @@
         <div class="scenario-total">
             <span data-i18n="total">Total :</span> <span id="monthlyRealCostBuying">-</span>
         </div>
+        <div class="affordability-line" id="bankPaymentTop">-</div>
         <div class="affordability-line" id="affordabilityTop">-</div>
     </div>
 
@@ -822,6 +823,15 @@
         <span id="mortgage">-</span> CHF
     </td>
     <td data-i18n="nMortgage">Ce que la banque vous prête : (100 % − apport en %) du prix, frais exclus.</td>
+</tr>
+
+<tr class="computed">
+    <td data-i18n="rBankPay">Versement habituel à la banque</td>
+    <td>
+        <span id="bankPayment">-</span> <span data-i18n="chfPerMonth">CHF / mois</span>
+        <div style="font-size: 0.9em; color: #666;" id="bankPaymentSplit">-</div>
+    </td>
+    <td data-i18n="nBankPay">À titre indicatif, première année : intérêts + amortissement. En général, seule la part de l’hypothèque au-delà des ⅔ du prix doit être remboursée, en tranches égales sur 15 ans ; ensuite, vous ne payez plus que les intérêts. L’amortissement est de l’épargne, pas un coût : il n’entre donc pas dans la comparaison. Il peut aussi être versé sur un pilier 3a (amortissement indirect).</td>
 </tr>
 
 <tr>
@@ -1025,6 +1035,8 @@
     const STR = {
         en: {
             affordLabel: (p, ok) => `${p} of income ${ok ? '✓ within ⅓' : '✗ above ⅓'}`,
+            bankPayTop: (x, i, a) => `Typically paid to the bank: <strong>${x} / month</strong> (interest ${i} + repayment ${a}). Repayment is savings, not a cost.`,
+            bankPaySplit: (i, a) => `interest ${i} + repayment ${a}`,
             affordTop: (html) => `Affordability (bank rule): ${html}`,
             enterIncome: 'Enter your income',
             enterIncomeTop: 'Affordability: enter your income below',
@@ -1170,6 +1182,11 @@
             rYearlyRental: 'Revenu locatif annuel',
             nYearlyRental: 'Loyer mensuel du marché × 12, avant les frais du propriétaire.',
             rInterest: 'Taux d’intérêt hypothécaire',
+            bankPayTop: (x, i, a) => `Versement habituel à la banque : <strong>${x} / mois</strong> (intérêts ${i} + amortissement ${a}). L’amortissement est de l’épargne, pas un coût.`,
+            bankPaySplit: (i, a) => `intérêts ${i} + amortissement ${a}`,
+            rBankPay: 'Versement habituel à la banque',
+            chfPerMonth: 'CHF / mois',
+            nBankPay: 'À titre indicatif, première année : intérêts + amortissement. En général, seule la part de l’hypothèque au-delà des ⅔ du prix doit être remboursée, en tranches égales sur 15 ans ; ensuite, vous ne payez plus que les intérêts. L’amortissement est de l’épargne, pas un coût : il n’entre donc pas dans la comparaison. Il peut aussi être versé sur un pilier 3a (amortissement indirect).',
             rMortgage: 'Montant de l’hypothèque',
             nMortgage: 'Ce que la banque vous prête : (100 % − apport en %) du prix, frais exclus.',
             rIncome: 'Revenu brut du ménage (annuel)',
@@ -1373,6 +1390,11 @@
             rYearlyRental: 'Jährlicher Mietertrag',
             nYearlyRental: 'Monatliche Marktmiete × 12, vor Eigentümerkosten.',
             rInterest: 'Hypothekarzins',
+            bankPayTop: (x, i, a) => `Übliche Zahlung an die Bank: <strong>${x} / Monat</strong> (Zinsen ${i} + Amortisation ${a}). Die Amortisation ist Sparen, keine Kosten.`,
+            bankPaySplit: (i, a) => `Zinsen ${i} + Amortisation ${a}`,
+            rBankPay: 'Übliche Zahlung an die Bank',
+            chfPerMonth: 'CHF / Monat',
+            nBankPay: 'Zur Information, erstes Jahr: Zinsen + Amortisation. In der Regel muss nur der Teil der Hypothek über ⅔ des Preises zurückgezahlt werden, in gleichen Raten über 15 Jahre; danach zahlen Sie nur noch Zinsen. Die Amortisation ist Sparen, keine Kosten, und fliesst deshalb nicht in den Vergleich ein. Sie kann auch in die Säule 3a eingezahlt werden (indirekte Amortisation).',
             rMortgage: 'Hypothekarbetrag',
             nMortgage: 'Was die Bank Ihnen leiht: (100 % − Eigenkapital in %) des Preises, ohne Nebenkosten.',
             rIncome: 'Bruttoeinkommen des Haushalts (pro Jahr)',
@@ -1731,8 +1753,8 @@
         // + amortisation of the part above 2/3 of the price within 15 years,
         // all below 1/3 of gross income.
         const income = getValue('income')
-        const affordCost = 0.05 * mortgage + 0.01 * objectPrice
-            + Math.max(0, mortgage - objectPrice * 2 / 3) / 15
+        const amortisation = Math.max(0, mortgage - objectPrice * 2 / 3) / 15
+        const affordCost = 0.05 * mortgage + 0.01 * objectPrice + amortisation
         setInner('affordabilityCost', fmt(affordCost))
         if (income > 0) {
             const ratio = affordCost / income
@@ -1802,6 +1824,12 @@
         const monthlyRealCostBuying = monthlyInterest + monthlyMaintenance + monthlyPropertyTaxPayment
 
         setInner('monthlyMortgage', formatCHF(monthlyInterest))
+        // Informational only: what typically goes to the bank each month in year one.
+        const monthlyAmortisation = amortisation / 12
+        const bankPayment = monthlyInterest + monthlyAmortisation
+        setInner('bankPayment', fmt(bankPayment))
+        setInner('bankPaymentSplit', tr('bankPaySplit', formatCHF(monthlyInterest), formatCHF(monthlyAmortisation)))
+        setInner('bankPaymentTop', tr('bankPayTop', formatCHF(bankPayment), formatCHF(monthlyInterest), formatCHF(monthlyAmortisation)))
         setInner('monthlyMaintenance', formatCHF(monthlyMaintenance))
         setInner('monthlyPropertyTax', formatCHF(monthlyPropertyTaxPayment))
         setInner('monthlyRealCostBuying', formatCHF(monthlyRealCostBuying))
