@@ -278,6 +278,21 @@
             font-variant-numeric: tabular-nums;
         }
 
+        .scenario-cash {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            margin-top: 10px;
+            font-weight: 600;
+            color: #14352e;
+            font-variant-numeric: tabular-nums;
+        }
+        .scenario-cash-note {
+            margin-top: 2px;
+            font-size: 0.85em;
+            line-height: 1.45;
+            color: #5b6664;
+        }
         /* The answer: the one dominant block above the fold */
         .verdict-box {
             display: grid;
@@ -768,7 +783,10 @@
         <div class="scenario-total">
             <span data-i18n="total">Total:</span> <span id="monthlyRealCostBuying">-</span>
         </div>
-        <div class="affordability-line" id="bankPaymentTop">-</div>
+        <div class="scenario-cash">
+            <span data-i18n="cashOut">You pay each month:</span> <span id="monthlyCashOut">-</span>
+        </div>
+        <div class="scenario-cash-note" id="cashOutNote">-</div>
         <div class="affordability-line" id="affordabilityTop">-</div>
     </div>
 
@@ -820,7 +838,7 @@
         <svg id="breakevenChart" viewBox="0 0 800 300" role="img" aria-label="Monthly cost of owning versus rent, by property price" data-i18n-aria="chartAria"></svg>
         <div id="chartTooltip" class="chart-tooltip" style="display: none;"></div>
     </div>
-    <p class="breakeven-note" data-i18n="chartNote">The cost of owning grows with the price; rent does not. Where they cross is the break-even price: left of it, buying is cheaper; right of it, renting and investing is. In the amber band the difference is under 100 CHF a month: too close to call given the assumptions. Hover the chart to read values. Income tax is left out.</p>
+    <p class="breakeven-note" data-i18n="chartNote">The cost of owning grows with the price; rent does not. Where they cross is the break-even price: left of it, buying is cheaper; right of it, renting and investing is. In the amber band the difference is under 100 CHF a month: too close to call given the assumptions. Hover the chart to read values. Income tax on the property is left out.</p>
 </div>
 
 <div id="holdBox" class="breakeven" style="display: none;">
@@ -1073,11 +1091,11 @@
 </tr>
 
 <tr class="important-row">
-    <td data-i18n="rStock">Annual stock market return (if own funds invested instead)</td>
+    <td data-i18n="rStock">Annual stock market return, after tax (if own funds invested instead)</td>
     <td>
         <input type="number" class="percent" value="5.5" step=0.5 id="stockReturn"> %
     </td>
-    <td data-i18n="nStock">Swiss benchmark: ~5–7% long-term. This is your opportunity cost for buying.</td>
+    <td data-i18n="nStock">Swiss benchmark: ~5–7% long-term before tax. This is your opportunity cost for buying. <strong>Enter the return after tax:</strong> in Switzerland, private investors normally pay no tax on capital gains, but dividends are taxed as income, which costs about 0.5 to 1 point a year. 5.5% after tax is therefore about 6–6.5% before tax.</td>
 </tr>
 
 <tr class="section-header">
@@ -1237,7 +1255,7 @@
 <p data-i18n="howExample"><strong>Example:</strong> a flat bought for CHF 500'000 with 3% fees, 20% down payment and a 2% mortgage, rented at CHF 1'600 a month. Rent brings in CHF 19'200 a year. Gross yield: 19'200 / 515'000 = 3.7%. After CHF 5'000 of operating expenses and CHF 750 of property tax, net yield: 13'450 / 515'000 = 2.6%. After CHF 8'000 of interest, CHF 5'450 is left on CHF 115'000 of own funds: an ROI of 4.7% before income tax.</p>
 <p data-i18n="howLeverage">A mortgage raises the ROI only when the net yield is higher than the mortgage rate. When it is lower, every franc borrowed reduces your return.</p>
 
-<div class="footer-note" data-i18n="footer"><strong>Methodology:</strong> Buying vs. Renting compares the monthly cost of owning (mortgage interest, operating expenses, property tax) with renting (rent minus the stock return your own funds would earn). Mortgage repayments are not counted: they are savings, not a cost. Income tax is left out of that comparison. The break-even price is the price at which both are equal: annual rent / (interest rate × mortgage share + operating expenses + property tax + stock return × own-funds share). The same threshold applies to a rental investment: at that price, the return on own funds before income tax equals the stock market return.
+<div class="footer-note" data-i18n="footer"><strong>Methodology:</strong> Buying vs. Renting compares the monthly cost of owning (mortgage interest, operating expenses, property tax) with renting (rent minus the stock return your own funds would earn). Mortgage repayments are not counted: they are savings, not a cost. Income tax on the property is left out of that comparison; the stock return is after tax. The break-even price is the price at which both are equal: annual rent / (interest rate × mortgage share + operating expenses + property tax + stock return × own-funds share). The same threshold applies to a rental investment: at that price, the return on own funds before income tax equals the stock market return.
     <br><br>
     <strong>Tax note (Switzerland):</strong> Voters approved the end of the imputed rental value on 28 September 2025; it takes effect in 2029. Owner-occupied homes then lose the interest and maintenance deductions too. Rented-out property keeps the current rules. Tax figures here follow Vaud practice and are indicative. <br><br>
     <strong>Limits:</strong> the monthly comparison and the break-even are a one-year snapshot. Rent increases, the holding period and the loss of buying fees and selling costs only count in "If you sell after…". Interest-rate changes and the higher risk of stocks compared with rent are not modelled.</div>
@@ -1256,7 +1274,8 @@
     const STR = {
         en: {
             affordLabel: (p, ok) => `${p} of income ${ok ? '✓ within ⅓' : '✗ above ⅓'}`,
-            bankPayTop: (x, i, a) => `Typically paid to the bank: <strong>${x} / month</strong> (interest ${i} + repayment ${a}). Repayment is savings, not a cost.`,
+            cashOutNote: (a, b) => `Total + ${a} mortgage repayment, which is savings, not a cost. ${b} of it goes to the bank.`,
+            cashOutNone: (b) => `No mortgage repayment required. ${b} of it goes to the bank.`,
             bankPaySplit: (i, a) => `interest ${i} + repayment ${a}`,
             affordTop: (html) => `Affordability (bank rule): ${html}`,
             enterIncome: 'Enter your income',
@@ -1394,7 +1413,7 @@
             legAppr: 'Idem, moins la plus-value',
             legRent: 'Loyer mensuel',
             chartAria: 'Coût mensuel de la propriété comparé au loyer, selon le prix du bien',
-            chartNote: 'Le coût de la propriété augmente avec le prix, pas le loyer. Leur croisement donne le prix d’équilibre : à gauche, acheter coûte moins cher ; à droite, louer et investir coûte moins cher. Dans la bande orange, l’écart est inférieur à 100 CHF par mois : trop proche pour trancher vu les hypothèses. Survolez le graphique pour lire les valeurs. L’impôt sur le revenu n’est pas pris en compte.',
+            chartNote: 'Le coût de la propriété augmente avec le prix, pas le loyer. Leur croisement donne le prix d’équilibre : à gauche, acheter coûte moins cher ; à droite, louer et investir coûte moins cher. Dans la bande orange, l’écart est inférieur à 100 CHF par mois : trop proche pour trancher vu les hypothèses. Survolez le graphique pour lire les valeurs. L’impôt sur le revenu lié au bien n’est pas pris en compte.',
             hideSummary: 'Masquer le résumé',
             hQuick: 'Acheter ou louer en bref',
             fBuying: 'Acheter :',
@@ -1420,14 +1439,16 @@
             nOwnFunds: 'Votre propre argent : l’apport en % du prix <strong>plus tous les frais d’achat</strong>. Les banques suisses prêtent sur le prix du bien uniquement ; les frais ne peuvent pas être financés par l’hypothèque. C’est un capital investi, avec un coût d’opportunité.',
             rTotalInv: 'Investissement total',
             nTotalInv: 'Prix + frais d’achat.',
-            rStock: 'Rendement annuel des actions (si les fonds propres y étaient placés)',
-            nStock: 'Référence suisse : ~5–7 % à long terme. C’est votre coût d’opportunité si vous achetez.',
+            rStock: 'Rendement annuel des actions, après impôts (si les fonds propres y étaient placés)',
+            nStock: 'Référence suisse : ~5–7 % à long terme avant impôts. C’est votre coût d’opportunité si vous achetez. <strong>Saisissez le rendement après impôts :</strong> en Suisse, les gains en capital d’un investisseur privé ne sont en principe pas imposés, mais les dividendes le sont comme revenu, ce qui coûte environ 0,5 à 1 point par an. 5,5 % après impôts correspondent donc à environ 6–6,5 % avant impôts.',
             rRent: 'Loyer mensuel du marché (même logement, charges non comprises)',
             nRent: 'Un seul loyer pour les deux scénarios : ce que vous payez en tant que locataire, et ce que rapporte le bien s’il est loué.',
             rYearlyRental: 'Revenu locatif annuel',
             nYearlyRental: 'Loyer mensuel du marché × 12, avant les frais du propriétaire.',
             rInterest: 'Taux d’intérêt hypothécaire',
-            bankPayTop: (x, i, a) => `Versement habituel à la banque : <strong>${x} / mois</strong> (intérêts ${i} + amortissement ${a}). L’amortissement est de l’épargne, pas un coût.`,
+            cashOut: 'Vous payez chaque mois :',
+            cashOutNote: (a, b) => `Total + ${a} d’amortissement, qui est de l’épargne, pas un coût. Dont ${b} versés à la banque.`,
+            cashOutNone: (b) => `Aucun amortissement exigé. Dont ${b} versés à la banque.`,
             bankPaySplit: (i, a) => `intérêts ${i} + amortissement ${a}`,
             rBankPay: 'Versement habituel à la banque',
             chfPerMonth: 'CHF / mois',
@@ -1486,7 +1507,7 @@
             nAppr: 'L’immobilier suisse a connu de longues périodes de stagnation réelle ; restez prudent. <a href="https://fred.stlouisfed.org/series/QCHR628BIS">Données</a>. Cette valeur est très incertaine et varie selon les régions.',
             rRoeAppr: 'Rendement des fonds propres, plus-value comprise',
             nRoeAppr: 'Seulement si vous croyez à cette estimation de plus-value.',
-            footer: '<strong>Méthode :</strong> la comparaison acheter / louer met en regard le coût mensuel de la propriété (intérêts hypothécaires, frais d’exploitation, impôt foncier) et celui de la location (loyer moins le rendement en actions de vos fonds propres). L’amortissement n’est pas compté : c’est de l’épargne, pas un coût. L’impôt sur le revenu n’entre pas dans cette comparaison. Le prix d’équilibre est le prix auquel les deux sont égaux : loyer annuel / (taux d’intérêt × part hypothécaire + frais d’exploitation + impôt foncier + rendement des actions × part de fonds propres). Le même seuil vaut pour un investissement locatif : à ce prix, le rendement des fonds propres avant impôt sur le revenu égale le rendement des actions.' +
+            footer: '<strong>Méthode :</strong> la comparaison acheter / louer met en regard le coût mensuel de la propriété (intérêts hypothécaires, frais d’exploitation, impôt foncier) et celui de la location (loyer moins le rendement en actions de vos fonds propres). L’amortissement n’est pas compté : c’est de l’épargne, pas un coût. L’impôt sur le revenu lié au bien n’entre pas dans cette comparaison ; le rendement des actions est après impôts. Le prix d’équilibre est le prix auquel les deux sont égaux : loyer annuel / (taux d’intérêt × part hypothécaire + frais d’exploitation + impôt foncier + rendement des actions × part de fonds propres). Le même seuil vaut pour un investissement locatif : à ce prix, le rendement des fonds propres avant impôt sur le revenu égale le rendement des actions.' +
                 '<br><br><strong>Note fiscale (Suisse) :</strong> le peuple a accepté la suppression de la valeur locative le 28 septembre 2025 ; elle entre en vigueur en 2029. Le logement occupé par son propriétaire perd alors aussi les déductions d’intérêts et d’entretien. Les biens loués gardent les règles actuelles. Les chiffres fiscaux suivent la pratique vaudoise et sont indicatifs.' +
                 '<br><br><strong>Limites :</strong> la comparaison mensuelle et le prix d’équilibre sont un instantané sur une année. Les hausses de loyer, la durée de détention et la perte des frais d’achat et de vente ne comptent que dans « Si vous revendez après… ». Les variations de taux et le risque plus élevé des actions par rapport au loyer ne sont pas modélisés.',
             byline: 'Batiste Bieler, 2026. Mis à jour pour l’aide à la décision financière.',
@@ -1643,7 +1664,7 @@
             legAppr: 'Dasselbe, abzüglich Wertsteigerung',
             legRent: 'Monatsmiete',
             chartAria: 'Monatliche Eigentumskosten im Vergleich zur Miete, nach Kaufpreis',
-            chartNote: 'Die Eigentumskosten steigen mit dem Preis, die Miete nicht. Wo sich die Linien kreuzen, liegt der Break-even-Preis: links davon ist Kaufen günstiger, rechts davon Mieten und Anlegen. Im orangen Band liegt die Differenz unter 100 CHF pro Monat: zu knapp für ein klares Urteil, gemessen an den Annahmen. Fahren Sie über die Grafik, um Werte abzulesen. Die Einkommenssteuer ist nicht berücksichtigt.',
+            chartNote: 'Die Eigentumskosten steigen mit dem Preis, die Miete nicht. Wo sich die Linien kreuzen, liegt der Break-even-Preis: links davon ist Kaufen günstiger, rechts davon Mieten und Anlegen. Im orangen Band liegt die Differenz unter 100 CHF pro Monat: zu knapp für ein klares Urteil, gemessen an den Annahmen. Fahren Sie über die Grafik, um Werte abzulesen. Die Einkommenssteuer auf der Liegenschaft ist nicht berücksichtigt.',
             hideSummary: 'Zusammenfassung ausblenden',
             hQuick: 'Kaufen oder Mieten – kurz',
             fBuying: 'Kaufen:',
@@ -1669,14 +1690,16 @@
             nOwnFunds: 'Ihr eigenes Geld: Eigenkapital in % des Preises <strong>plus alle Kaufnebenkosten</strong>. Schweizer Banken finanzieren nur den Kaufpreis; Nebenkosten lassen sich nicht über die Hypothek finanzieren. Dieses Kapital ist investiert und hat Opportunitätskosten.',
             rTotalInv: 'Gesamtinvestition',
             nTotalInv: 'Preis + Kaufnebenkosten.',
-            rStock: 'Jährliche Aktienrendite (wenn das Eigenkapital stattdessen angelegt wird)',
-            nStock: 'Schweizer Richtwert: ~5–7 % langfristig. Das sind Ihre Opportunitätskosten beim Kauf.',
+            rStock: 'Jährliche Aktienrendite nach Steuern (wenn das Eigenkapital stattdessen angelegt wird)',
+            nStock: 'Schweizer Richtwert: ~5–7 % langfristig vor Steuern. Das sind Ihre Opportunitätskosten beim Kauf. <strong>Geben Sie die Rendite nach Steuern ein:</strong> In der Schweiz sind Kapitalgewinne privater Anleger in der Regel steuerfrei, Dividenden werden aber als Einkommen besteuert. Das kostet rund 0,5 bis 1 Prozentpunkt pro Jahr. 5,5 % nach Steuern entsprechen also etwa 6–6,5 % vor Steuern.',
             rRent: 'Marktmiete pro Monat (gleiche Wohnung, ohne Nebenkosten)',
             nRent: 'Eine einzige Miete für beide Szenarien: was Sie als Mieter zahlen und was das Objekt vermietet einbringt.',
             rYearlyRental: 'Jährlicher Mietertrag',
             nYearlyRental: 'Monatliche Marktmiete × 12, vor Eigentümerkosten.',
             rInterest: 'Hypothekarzins',
-            bankPayTop: (x, i, a) => `Übliche Zahlung an die Bank: <strong>${x} / Monat</strong> (Zinsen ${i} + Amortisation ${a}). Die Amortisation ist Sparen, keine Kosten.`,
+            cashOut: 'Sie zahlen pro Monat:',
+            cashOutNote: (a, b) => `Total + ${a} Amortisation; sie ist Sparen, keine Kosten. Davon gehen ${b} an die Bank.`,
+            cashOutNone: (b) => `Keine Amortisation nötig. Davon gehen ${b} an die Bank.`,
             bankPaySplit: (i, a) => `Zinsen ${i} + Amortisation ${a}`,
             rBankPay: 'Übliche Zahlung an die Bank',
             chfPerMonth: 'CHF / Monat',
@@ -1735,7 +1758,7 @@
             nAppr: 'Schweizer Immobilien kannten lange Phasen realer Stagnation; rechnen Sie vorsichtig. <a href="https://fred.stlouisfed.org/series/QCHR628BIS">Daten</a>. Dieser Wert ist sehr unsicher und regional verschieden.',
             rRoeAppr: 'Eigenkapitalrendite inklusive Wertsteigerung',
             nRoeAppr: 'Nur wenn Sie an diese Schätzung der Wertsteigerung glauben.',
-            footer: '<strong>Methode:</strong> Der Vergleich Kaufen / Mieten stellt die monatlichen Eigentumskosten (Hypothekarzinsen, Betriebskosten, Liegenschaftssteuer) den Mietkosten gegenüber (Miete abzüglich der Aktienrendite Ihres Eigenkapitals). Amortisationen werden nicht gezählt: Sie sind Sparen, keine Kosten. Die Einkommenssteuer fliesst nicht in diesen Vergleich ein. Der Break-even-Preis ist der Preis, bei dem beide gleich sind: Jahresmiete / (Zinssatz × Hypothekaranteil + Betriebskosten + Liegenschaftssteuer + Aktienrendite × Eigenmittelanteil). Dieselbe Schwelle gilt für eine Renditeliegenschaft: Bei diesem Preis entspricht die Eigenkapitalrendite vor Einkommenssteuer der Aktienrendite.' +
+            footer: '<strong>Methode:</strong> Der Vergleich Kaufen / Mieten stellt die monatlichen Eigentumskosten (Hypothekarzinsen, Betriebskosten, Liegenschaftssteuer) den Mietkosten gegenüber (Miete abzüglich der Aktienrendite Ihres Eigenkapitals). Amortisationen werden nicht gezählt: Sie sind Sparen, keine Kosten. Die Einkommenssteuer auf der Liegenschaft fliesst nicht in diesen Vergleich ein; die Aktienrendite versteht sich nach Steuern. Der Break-even-Preis ist der Preis, bei dem beide gleich sind: Jahresmiete / (Zinssatz × Hypothekaranteil + Betriebskosten + Liegenschaftssteuer + Aktienrendite × Eigenmittelanteil). Dieselbe Schwelle gilt für eine Renditeliegenschaft: Bei diesem Preis entspricht die Eigenkapitalrendite vor Einkommenssteuer der Aktienrendite.' +
                 '<br><br><strong>Steuerhinweis (Schweiz):</strong> Das Stimmvolk hat die Abschaffung des Eigenmietwerts am 28. September 2025 angenommen; sie gilt ab 2029. Selbst bewohntes Eigentum verliert dann auch den Zins- und den Unterhaltsabzug. Vermietete Liegenschaften behalten die heutigen Regeln. Die Steuerzahlen folgen der Waadtländer Praxis und sind Richtwerte.' +
                 '<br><br><strong>Grenzen:</strong> Der Monatsvergleich und der Break-even sind eine Momentaufnahme über ein Jahr. Mieterhöhungen, Haltedauer und der Verlust von Kaufnebenkosten und Verkaufskosten zählen nur bei «Bei Verkauf nach…». Zinsänderungen und das höhere Risiko von Aktien gegenüber der Miete sind nicht modelliert.',
             byline: 'Batiste Bieler, 2026. Aktualisiert als Entscheidungshilfe.',
@@ -2318,10 +2341,14 @@
         const bankPayment = monthlyInterest + monthlyAmortisation
         setInner('bankPayment', fmt(bankPayment))
         setInner('bankPaymentSplit', tr('bankPaySplit', formatCHF(monthlyInterest), formatCHF(monthlyAmortisation)))
-        setInner('bankPaymentTop', tr('bankPayTop', formatCHF(bankPayment), formatCHF(monthlyInterest), formatCHF(monthlyAmortisation)))
         setInner('monthlyMaintenance', formatCHF(monthlyMaintenance))
         setInner('monthlyPropertyTax', formatCHF(monthlyPropertyTaxPayment))
         setInner('monthlyRealCostBuying', formatCHF(monthlyRealCostBuying))
+        // Cash leaving the account in year one: costs + mortgage repayment.
+        setInner('monthlyCashOut', formatCHF(monthlyRealCostBuying + monthlyAmortisation))
+        setInner('cashOutNote', monthlyAmortisation > 0
+            ? tr('cashOutNote', formatCHF(monthlyAmortisation), formatCHF(bankPayment))
+            : tr('cashOutNone', formatCHF(bankPayment)))
 
         // RENTING: rent − stock return on the own funds you did not put in the property.
         const monthlyStockReturnBenefit = (downPayment * stockReturn) / 12
