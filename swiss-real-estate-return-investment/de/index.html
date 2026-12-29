@@ -57,17 +57,21 @@
         }
 
         h1 {
-            color: #009879;
-            margin-bottom: 0.5em;
+            color: #14352e;
+            font-size: 1.9em;
+            letter-spacing: -0.01em;
+            margin-bottom: 0.3em;
+        }
+        h1 + p {
+            color: #5b6664;
+            max-width: 75ch;
+            line-height: 1.5;
         }
 
         h2 {
-            color: #009879;
-            font-size: 1.2em;
-            margin-top: 1.5em;
-            margin-bottom: 0.5em;
-            border-bottom: 2px solid #009879;
-            padding-bottom: 0.3em;
+            color: #14352e;
+            font-size: 1.45em;
+            margin: 2.2em 0 0.6em;
         }
 
         .section-note {
@@ -98,9 +102,6 @@
             border-collapse: collapse;
             margin: 15px 0;
             min-width: 100%;
-            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
-            border-radius: 4px;
-            overflow: hidden;
         }
         .styled-table thead tr {
             background-color: #009879;
@@ -112,35 +113,47 @@
             padding: 12px 15px;
         }
         .styled-table tbody tr {
-            border-bottom: 1px solid #dddddd;
+            border-bottom: 1px solid #e8eceb;
+        }
+        /* Notes explain; they should not compete with the values */
+        .styled-table tbody td:nth-child(3) {
+            font-size: 0.88em;
+            line-height: 1.45;
+            color: #5b6664;
         }
 
-        .styled-table tbody tr:nth-of-type(even) {
-            background-color: #f9f9f9;
-        }
 
         .styled-table tbody tr.result {
-            background-color: #4ac58c;
+            background-color: #e9f5f1;
+        }
+        .styled-table tbody tr.result td:nth-child(-n+2) {
+            font-weight: 600;
+            color: #14352e;
+        }
+        .styled-table tbody tr.result td:nth-child(2) {
+            font-size: 1.15em;
+        }
+        .styled-table tbody tr.result-main,
+        .styled-table tbody tr.result-main td:nth-child(n) {
+            background-color: #0d4a3e;
             color: #fff;
-            font-weight: bold;
+        }
+        .styled-table tbody tr.result-main strong {
+            font-weight: inherit;
         }
 
         .styled-table tbody tr.section-header {
-            background-color: #f0f0f0;
-            font-weight: bold;
-            color: #009879;
+            border-bottom: 2px solid #009879;
+        }
+        .styled-table tbody tr.section-header td {
+            padding-top: 36px;
+            padding-bottom: 8px;
+            font-size: 1.2em;
+            font-weight: 700;
+            color: #14352e;
         }
 
-        .styled-table tbody tr.verdict {
-            background-color: #004d39;
-            color: #fff;
-            font-size: 1.05em;
-            font-weight: bold;
-        }
 
-        .styled-table tbody tr.verdict-renting {
-            background-color: #e8594e;
-        }
 
         table input {
             width: 8em;
@@ -150,9 +163,17 @@
         }
 
         /* Rows computed from the inputs: grey, with a leading "=" */
+        .styled-table > tbody > tr:first-child th {
+            padding-bottom: 6px;
+            text-align: left;
+            font-size: 0.85em;
+            font-weight: 500;
+            color: #5b6664;
+        }
         .styled-table tbody tr.computed td:nth-child(1),
         .styled-table tbody tr.computed td:nth-child(2) {
-            color: #666;
+            font-size: 0.92em;
+            color: #5b6664;
         }
         .styled-table tbody tr.computed td:nth-child(2)::before {
             content: "= ";
@@ -163,7 +184,7 @@
         .key-inputs {
             display: flex;
             flex-wrap: wrap;
-            gap: 10px 22px;
+            gap: 10px 16px;
             align-items: flex-end;
             background: #fffde7;
             border-left: 4px solid #f9a825;
@@ -183,6 +204,11 @@
         }
         .key-inputs input.percent {
             width: 4.5em;
+        }
+        .key-inputs select {
+            width: 5.5em;
+            height: 28px;
+            font-size: 1.1em;
         }
         .key-inputs .key-share {
             margin-left: auto;
@@ -221,73 +247,118 @@
         }
 
         .scenario-box {
-            border: 2px solid #ddd;
+            border: 1px solid #dfe5e3;
+            border-top: 4px solid #dfe5e3;
             border-radius: 8px;
-            padding: 15px;
-            background: #f9f9f9;
-            transition: all 0.2s ease;
+            padding: 16px 18px;
+            background: #fff;
         }
 
         .scenario-box.winner {
-            border-color: #2e7d32;
-            background: #e8f5e9;
-            box-shadow: 0 0 0 2px rgba(46, 125, 50, 0.12);
+            border-top-color: #009879;
         }
 
         .scenario-box h3 {
-            margin-top: 0;
-            color: #009879;
-            border-bottom: 2px solid #009879;
-            padding-bottom: 0.5em;
+            margin: 0 0 0.6em;
+            font-size: 1.05em;
+            color: #14352e;
         }
 
         .scenario-line {
             display: flex;
             justify-content: space-between;
-            padding: 6px 0;
-            border-bottom: 1px solid #ddd;
+            gap: 12px;
+            padding: 5px 0;
+            color: #5b6664;
+            font-variant-numeric: tabular-nums;
         }
 
-        .scenario-line:last-child {
-            border-bottom: none;
-        }
 
         .scenario-total {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
             font-weight: bold;
-            font-size: 1.1em;
-            color: #004d39;
-            padding-top: 8px;
+            font-size: 1.3em;
+            color: #14352e;
+            margin-top: 6px;
+            padding-top: 10px;
+            border-top: 1px solid #dfe5e3;
+            font-variant-numeric: tabular-nums;
         }
 
+        /* The answer: the one dominant block above the fold */
         .verdict-box {
+            display: grid;
+            grid-template-columns: 3fr 2fr;
+            gap: 20px 36px;
+            align-items: center;
             margin: 20px 0;
-            padding: 15px;
-            border-radius: 8px;
-            text-align: center;
+            padding: 26px 28px;
+            border-radius: 10px;
+            background: #0d4a3e;
+            color: #fff;
+        }
+        .verdict-box.equal {
+            background: #5f4b12;
+        }
+        .verdict-box h2 {
+            margin: 0 0 12px;
+            font-size: 0.95em;
+            font-weight: 500;
+            color: rgba(255, 255, 255, 0.8);
+        }
+        .verdict-facts {
+            border-left: 1px solid rgba(255, 255, 255, 0.25);
+            padding-left: 28px;
+            display: grid;
+            gap: 16px;
+        }
+        .verdict-label {
+            font-size: 0.85em;
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 3px;
+        }
+        .verdict-row {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 0 12px;
+            font-size: 0.95em;
+            padding: 2px 0;
+        }
+        @media (max-width: 800px) {
+            .verdict-box {
+                grid-template-columns: 1fr;
+                padding: 20px;
+            }
+            .verdict-facts {
+                border-left: 0;
+                border-top: 1px solid rgba(255, 255, 255, 0.25);
+                padding: 16px 0 0;
+            }
         }
 
-        .verdict-box.buying-wins {
-            background-color: #e8f5e9;
-            border-left: 4px solid #4caf50;
-        }
 
-        .verdict-box.renting-wins {
-            background-color: #ffebee;
-            border-left: 4px solid #f44336;
-        }
 
         .verdict-box h3 {
-            margin: 0 0 0.5em 0;
-            font-size: 1.3em;
+            margin: 0 0 4px;
+            font-size: 1em;
+            letter-spacing: 0.03em;
         }
 
         .verdict-value {
-            font-size: 1.5em;
-            font-weight: bold;
+            font-size: 2em;
+            line-height: 1.2;
+            font-weight: 700;
+            text-wrap: balance;
+        }
+        .verdict-box.equal .verdict-value {
+            font-size: 1.35em;
         }
 
         .footer-note {
-            color: #999;
+            color: #6b7573;
             font-size: 0.85em;
             margin-top: 2em;
             padding-top: 1em;
@@ -295,16 +366,16 @@
         }
 
         .important-note {
-            background: #fff8e1;
             border-left: 4px solid #f9a825;
-            padding: 10px 12px;
+            padding: 4px 12px;
+            font-size: 0.93em;
             margin: 12px 0;
             color: #5d4037;
             border-radius: 4px;
         }
 
-        .important-row {
-            background-color: #fffde7 !important;
+        .important-row td:first-child {
+            box-shadow: inset 4px 0 0 #f9a825;
         }
 
         .important-row td:first-child {
@@ -384,15 +455,16 @@
             --grid: #e6e6e6;
             --text-secondary: #666;
             margin: 20px 0;
-            padding: 15px;
-            border: 2px solid #ddd;
+            padding: 18px 20px;
+            border: 1px solid #dfe5e3;
             border-radius: 8px;
         }
 
         .breakeven h2,
         .breakeven h3 {
-            margin-top: 0;
-            color: #009879;
+            margin: 0 0 0.7em;
+            font-size: 1.25em;
+            color: #14352e;
         }
 
         .stat-grid {
@@ -510,6 +582,29 @@
             margin-top: 0.3em;
             max-width: 16em;
         }
+        .stat-grid.stat-grid-2 {
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        }
+        .hold-table {
+            border-collapse: collapse;
+            font-size: 0.85em;
+            margin: 8px 0;
+        }
+        .hold-table th,
+        .hold-table td {
+            padding: 3px 14px 3px 0;
+            text-align: left;
+        }
+        .hold-table th + th,
+        .hold-table td + td {
+            text-align: right;
+            font-variant-numeric: tabular-nums;
+        }
+        .hold-table .hold-total td {
+            font-weight: 600;
+            border-top: 1px solid #ccc;
+            padding-bottom: 10px;
+        }
         details.more {
             margin-top: 0.4em;
         }
@@ -566,6 +661,48 @@
                 bottom: 12px;
             }
         }
+
+        /* Phones: each table row becomes label, value, then note */
+        @media (max-width: 700px) {
+            body {
+                padding: 2.5em 1em;
+            }
+            h1 {
+                font-size: 1.6em;
+            }
+            .styled-table,
+            .styled-table > tbody,
+            .styled-table > tbody > tr,
+            .styled-table > tbody > tr > td {
+                display: block;
+            }
+            .styled-table > tbody > tr:first-child {
+                display: none;
+            }
+            .styled-table > tbody > tr {
+                padding: 12px 0;
+            }
+            .styled-table > tbody > tr > td,
+            .styled-table > tbody > tr.section-header > td {
+                padding: 2px 12px;
+            }
+            .styled-table > tbody > tr.section-header {
+                padding: 28px 0 6px;
+            }
+            .styled-table > tbody > tr.important-row {
+                box-shadow: inset 4px 0 0 #f9a825;
+            }
+            .styled-table > tbody > tr.important-row > td:first-child {
+                box-shadow: none;
+            }
+            .cell-hint {
+                max-width: none;
+            }
+            .hold-table th,
+            .hold-table td {
+                padding-right: 8px;
+            }
+        }
     </style>
   </head>
 <body>
@@ -584,6 +721,9 @@
     <label><span data-i18n="kPrice">Preis (CHF)</span>
         <input type="text" inputmode="decimal" class="money" data-mirror="price">
     </label>
+    <label><span data-i18n="thCanton">Kanton</span>
+        <select class="canton-mirror"></select>
+    </label>
     <label><span data-i18n="kRent">Monatsmiete (CHF)</span>
         <input type="text" inputmode="decimal" class="money" data-mirror="monthlyRent">
     </label>
@@ -600,28 +740,24 @@
     <a class="key-more" href="#parameters" data-i18n="allParams">Alle Parameter ↓</a>
 </div>
 
-<section class="breakeven" id="roiBox">
-    <h2 data-i18n="hRoi">Rendite (ROI) bei Vermietung</h2>
-    <div class="stat-grid">
-        <div class="stat">
-            <div class="stat-label" data-i18n="rGross">Bruttorendite</div>
-            <div class="stat-value" id="roiGross">-</div>
-            <div class="stat-sub" data-i18n="roiGrossSub">Jahresmiete / Gesamtinvestition</div>
+<section id="verdictBox" class="verdict-box" style="display: none;">
+    <div class="verdict-main">
+        <h2 data-i18n="hBuyRent">Kaufen oder Mieten und Anlegen</h2>
+        <h3 id="verdictTitle">-</h3>
+        <div class="verdict-value" id="verdictText"></div>
+    </div>
+    <div class="verdict-facts">
+        <div class="verdict-fact">
+            <div class="verdict-label" data-i18n="hHold">Bei Verkauf nach <span class="hold-years">10</span> Jahren</div>
+            <div class="verdict-row"><span data-i18n="holdFlat">Bei gleichbleibenden Preisen</span> <strong id="heroFlat">-</strong></div>
+            <div class="verdict-row" id="heroApprRow"><span id="heroApprLabel">-</span> <strong id="heroAppr">-</strong></div>
         </div>
-        <div class="stat">
-            <div class="stat-label" data-i18n="rNet">Nettorendite</div>
-            <div class="stat-value" id="roiNet">-</div>
-            <div class="stat-sub" data-i18n="roiNetSub">Nach Betriebskosten und Liegenschaftssteuer</div>
-        </div>
-        <div class="stat">
-            <div class="stat-label" data-i18n="roiOwn">Eigenkapitalrendite</div>
-            <div class="stat-value" id="roiOwnFunds">-</div>
-            <div class="stat-sub" data-i18n="roiOwnSub">Nach Hypothekarzinsen, vor Einkommenssteuer</div>
+        <div class="verdict-fact">
+            <div class="verdict-label" data-i18n="sBePrice">Break-even-Preis für diese Miete</div>
+            <strong id="heroBreakeven">-</strong>
         </div>
     </div>
 </section>
-
-<h2 data-i18n="hBuyRent">Kaufen oder Mieten und Anlegen</h2>
 
 <div class="comparison-container" id="comparisonResults" style="display: none;">
     <div class="scenario-box" id="buyingBox">
@@ -661,11 +797,6 @@
     </div>
 </div>
 
-<div id="verdictBox" class="verdict-box" style="display: none;">
-    <h3 id="verdictTitle">-</h3>
-    <div class="verdict-value" id="verdictText"></div>
-</div>
-
 <div id="breakevenBox" class="breakeven" style="display: none;">
     <h3 data-i18n="hBreakeven">Break-even</h3>
     <div class="stat-grid">
@@ -692,14 +823,57 @@
         <span><i class="swatch" style="background: var(--series-1);"></i><span data-i18n="legOwn">Monatliche Eigentumskosten (inkl. entgangener Aktienrendite)</span></span>
         <span id="legendAppreciation"><i class="swatch swatch-dashed"></i><span data-i18n="legAppr">Dasselbe, abzüglich Wertsteigerung</span></span>
         <span><i class="swatch" style="background: var(--series-2);"></i><span data-i18n="legRent">Monatsmiete</span></span>
-        <span><i class="swatch swatch-band"></i><span data-i18n="legBand">Etwa gleich (± 50 CHF / Monat)</span></span>
+        <span><i class="swatch swatch-band"></i><span data-i18n="legBand">Etwa gleich (± 100 CHF / Monat)</span></span>
     </div>
     <div class="chart-wrap">
         <svg id="breakevenChart" viewBox="0 0 800 300" role="img" aria-label="Monatliche Eigentumskosten im Vergleich zur Miete, nach Kaufpreis" data-i18n-aria="chartAria"></svg>
         <div id="chartTooltip" class="chart-tooltip" style="display: none;"></div>
     </div>
-    <p class="breakeven-note" data-i18n="chartNote">Die Eigentumskosten steigen mit dem Preis, die Miete nicht. Wo sich die Linien kreuzen, liegt der Break-even-Preis: links davon ist Kaufen günstiger, rechts davon Mieten und Anlegen. Im orangen Band liegt die Differenz unter 50 CHF pro Monat: zu knapp für ein klares Urteil, gemessen an den Annahmen. Fahren Sie über die Grafik, um Werte abzulesen. Die Einkommenssteuer ist nicht berücksichtigt.</p>
+    <p class="breakeven-note" data-i18n="chartNote">Die Eigentumskosten steigen mit dem Preis, die Miete nicht. Wo sich die Linien kreuzen, liegt der Break-even-Preis: links davon ist Kaufen günstiger, rechts davon Mieten und Anlegen. Im orangen Band liegt die Differenz unter 100 CHF pro Monat: zu knapp für ein klares Urteil, gemessen an den Annahmen. Fahren Sie über die Grafik, um Werte abzulesen. Die Einkommenssteuer ist nicht berücksichtigt.</p>
 </div>
+
+<div id="holdBox" class="breakeven" style="display: none;">
+    <h3 data-i18n="hHold">Bei Verkauf nach <span class="hold-years">10</span> Jahren</h3>
+    <div class="stat-grid stat-grid-2">
+        <div class="stat">
+            <div class="stat-label" data-i18n="holdFlat">Bei gleichbleibenden Preisen</div>
+            <div class="stat-value" id="holdFlatValue">-</div>
+            <div class="stat-sub" id="holdFlatSub">-</div>
+        </div>
+        <div class="stat" id="holdApprTile">
+            <div class="stat-label" id="holdApprLabel">-</div>
+            <div class="stat-value" id="holdApprValue">-</div>
+            <div class="stat-sub" id="holdApprSub">-</div>
+        </div>
+    </div>
+    <p class="breakeven-note" data-i18n="holdNote">Was Ihnen am Ende jeweils bleibt. Kaufnebenkosten und Verkaufskosten sprechen fürs Mieten, vor allem bei frühem Verkauf. Steigende Mieten und Preise sprechen fürs Kaufen. Wer pro Jahr weniger zahlt, legt die Differenz zur Aktienrendite an.</p>
+    <details class="more">
+        <summary data-i18n="holdMore">Berechnung anzeigen</summary>
+        <div id="holdTable"></div>
+        <p data-i18n="holdLimits">Hypothekarbetrag und Zinssatz bleiben konstant. Unterhalt und Liegenschaftssteuer folgen dem Preis der Liegenschaft. Grundstückgewinnsteuer, Einkommenssteuer und eine allfällige Vorfälligkeitsentschädigung sind nicht berücksichtigt.</p>
+    </details>
+</div>
+
+<section class="breakeven" id="roiBox">
+    <h2 data-i18n="hRoi">Rendite (ROI) bei Vermietung</h2>
+    <div class="stat-grid">
+        <div class="stat">
+            <div class="stat-label" data-i18n="rGross">Bruttorendite</div>
+            <div class="stat-value" id="roiGross">-</div>
+            <div class="stat-sub" data-i18n="roiGrossSub">Jahresmiete / Gesamtinvestition</div>
+        </div>
+        <div class="stat">
+            <div class="stat-label" data-i18n="rNet">Nettorendite</div>
+            <div class="stat-value" id="roiNet">-</div>
+            <div class="stat-sub" data-i18n="roiNetSub">Nach Betriebskosten und Liegenschaftssteuer</div>
+        </div>
+        <div class="stat">
+            <div class="stat-label" data-i18n="roiOwn">Eigenkapitalrendite</div>
+            <div class="stat-value" id="roiOwnFunds">-</div>
+            <div class="stat-sub" data-i18n="roiOwnSub">Nach Hypothekarzinsen, vor Einkommenssteuer</div>
+        </div>
+    </div>
+</section>
 
 <div id="floatingSummary" class="floating-summary">
     <button type="button" class="floating-close" id="floatingClose" aria-label="Zusammenfassung ausblenden" data-i18n-aria="hideSummary">×</button>
@@ -725,6 +899,10 @@
     <th data-i18n="thNotes">Hinweise</th>
 </tr>
 
+<tr class="section-header">
+    <td colspan="3" data-i18n="secProperty">🏠 Die Liegenschaft</td>
+</tr>
+
 <tr class="important-row">
     <td data-i18n="rPrice">Kaufpreis der Liegenschaft</td>
     <td>
@@ -734,12 +912,48 @@
 </tr>
 
 <tr>
+    <td data-i18n="rUse">Nutzung der Liegenschaft</td>
+    <td>
+        <div>
+        <label><input type="checkbox" value="checked" id="liveHere" checked style="width:1em;display: inline-block;"><span data-i18n="liveHere">Ich werde hier wohnen</span></label>
+        </div>
+        <div style="margin-top:0.3em;">
+        <label><input type="checkbox" value="checked" id="oldBuilding" style="width:1em;display: inline-block;"><span data-i18n="oldBuilding">Gebäude älter als 20 Jahre</span></label>
+        </div>
+    </td>
+    <td data-i18n="nUse">Eigennutzung kann in einigen Kantonen die Handänderungssteuer und die Liegenschaftssteuer senken und ändert die Einkommenssteuer. Das Alter des Gebäudes ändert nur den Pauschalabzug für den Unterhalt.</td>
+</tr>
+
+<tr>
     <td data-i18n="rFees">Kaufnebenkosten in % des Preises</td>
     <td>
-        <input type="number" class="percent" value=3 step=0.5 id="buyingFees"> %
+        <input type="number" class="percent" value=3.9 step=0.1 id="buyingFees"> %
         (<span id="feesValue">-</span> CHF)
+        <div style="margin-top:0.4em;">
+            <select class="canton-mirror" aria-label="Kanton" data-i18n-aria="cantonAria"></select>
+        </div>
+        <div class="cell-hint" id="feesHint"></div>
     </td>
-    <td data-i18n="nFees">Notariats- und Grundbuchgebühren, Handänderungssteuer usw. <a href="https://www.immoscout24.ch/fr/c/d/magazine-immobilier/quels-sont-les-frais-supplementaires-lors-de-l-achat-d-une-maison?a=5634">Mehr Infos</a></td>
+    <td>
+        <span data-i18n="nFees">Notariat, Grundbuch, Handänderungssteuer und Schuldbrief. Wählen Sie Ihren Kanton, um eine Schätzung zu übernehmen; Sie können sie überschreiben.</span>
+        <details class="more">
+            <summary data-i18n="feesMore">Nebenkosten nach Kanton und Details</summary>
+            <div id="feesTable"></div>
+            <p data-i18n="feesDetails">Anteil der Käuferschaft, in % des Preises. «≤» enthält den maximalen Gemeindezuschlag oder -satz. Ermässigungen für den Hauptwohnsitz sind an Bedingungen geknüpft (Mindestdauer, erstes Eigenheim oder Preisgrenze). Notariats- und Grundbuchgebühren gelten für eine Liegenschaft von CHF 1 Million; die Aufteilung mit der Verkäuferschaft ist Vereinbarungssache, und bei günstigeren Objekten ist der Prozentsatz oft etwas höher. Die Schätzung enthält zusätzlich 0,2 % für einen neuen Schuldbrief sowie die kantonale Abgabe auf dem Darlehen in Genf (1,365 %, für den Hauptwohnsitz halbiert), Freiburg (0,75 %) und Jura (0,35 %). Die Sätze können sich seither geändert haben: Verlangen Sie eine Offerte vom Notariat. <br>Quellen: <a href="https://www.estv2.admin.ch/stp/ds/d-handaenderungssteuer-de.pdf">ESTV, Handänderungssteuer (Gesetzgebung 2022)</a>, aktualisiert für <a href="https://www.lexfind.ch/tolv/247206/fr">Freiburg</a>, <a href="https://rsju.jura.ch/fr/viewdocument.html?idn=20037&id=33943">Jura</a> (2024) und Genf (2026) · <a href="https://web.archive.org/web/20240806202132/https://www.preisueberwacher.admin.ch/dam/pue/de/dokumente/studien/bericht_handaenderungen_liegenschaften.pdf.download.pdf/Bericht_Hand%C3%A4nderungen%20Liegenschaften.pdf">Preisüberwacher, Notariats- und Grundbuchgebühren 2023 (Werte aus dem Diagramm abgelesen)</a></p>
+        </details>
+    </td>
+</tr>
+
+<tr class="computed">
+    <td data-i18n="rTotalInv">Gesamtinvestition</td>
+    <td>
+        <span id="totalInvestment">-</span> CHF
+    </td>
+    <td data-i18n="nTotalInv">Preis + Kaufnebenkosten.</td>
+</tr>
+
+<tr class="section-header">
+    <td colspan="3" data-i18n="secMortgage">🏦 Hypothek und Eigenkapital</td>
 </tr>
 
 <tr class="important-row">
@@ -759,43 +973,11 @@
 </tr>
 
 <tr class="computed">
-    <td data-i18n="rTotalInv">Gesamtinvestition</td>
+    <td data-i18n="rMortgage">Hypothekarbetrag</td>
     <td>
-        <span id="totalInvestment">-</span> CHF
+        <span id="mortgage">-</span> CHF
     </td>
-    <td data-i18n="nTotalInv">Preis + Kaufnebenkosten.</td>
-</tr>
-
-<tr class="section-header">
-    <td colspan="3" data-i18n="secAssumptions">💡 Zentrale Annahmen: Aktienrendite und Miete</td>
-</tr>
-
-<tr class="important-row">
-    <td data-i18n="rStock">Jährliche Aktienrendite (wenn das Eigenkapital stattdessen angelegt wird)</td>
-    <td>
-        <input type="number" class="percent" value="5.5" step=0.5 id="stockReturn"> %
-    </td>
-    <td data-i18n="nStock">Schweizer Richtwert: ~5–7 % langfristig. Das sind Ihre Opportunitätskosten beim Kauf.</td>
-</tr>
-
-<tr class="important-row">
-    <td data-i18n="rRent">Marktmiete pro Monat (gleiche Wohnung, ohne Nebenkosten)</td>
-    <td>
-        <input type="text" inputmode="decimal" class="money" value="1600" id="monthlyRent"> CHF
-    </td>
-    <td data-i18n="nRent">Eine einzige Miete für beide Szenarien: was Sie als Mieter zahlen und was das Objekt vermietet einbringt.</td>
-</tr>
-
-<tr class="section-header">
-    <td colspan="3" data-i18n="secRental">📍 Vermietung (Anlagefall)</td>
-</tr>
-
-<tr class="computed">
-    <td data-i18n="rYearlyRental">Jährlicher Mietertrag</td>
-    <td>
-        <span id="yearlyRental">-</span> CHF
-    </td>
-    <td data-i18n="nYearlyRental">Monatliche Marktmiete × 12, vor Eigentümerkosten.</td>
+    <td data-i18n="nMortgage">Was die Bank Ihnen leiht: (100 % − Eigenkapital in %) des Preises, ohne Nebenkosten.</td>
 </tr>
 
 <tr class="important-row">
@@ -815,14 +997,6 @@
             <p data-i18n="rateDetails">Zinsen neuer Hypotheken, von den Banken an die Schweizerische Nationalbank gemeldet, monatlich mit etwa zwei Monaten Verzögerung publiziert. Der Median ist ein typischer Zins, nicht der beste: Ein Viertel der neuen Hypotheken wurde zum tieferen angegebenen Zins oder darunter abgeschlossen; ein gutes Angebot kann den Median also unterbieten. Ihr Zins hängt von der Belehnung, Ihrem Einkommen und dem Kreditgeber ab (Banken, Versicherungen, Pensionskassen, Vermittler): Vergleichen Sie mehrere Angebote und verhandeln Sie. Eine SARON-Hypothek folgt dem Geldmarktzins: heute günstiger, kann aber während der Laufzeit steigen. <br>Quelle: <a href="https://data.snb.ch/de/topics/ziredev/cube/zikrepro">SNB, Hypothekarzinsen nach Produkt</a></p>
         </details>
     </td>
-</tr>
-
-<tr class="computed">
-    <td data-i18n="rMortgage">Hypothekarbetrag</td>
-    <td>
-        <span id="mortgage">-</span> CHF
-    </td>
-    <td data-i18n="nMortgage">Was die Bank Ihnen leiht: (100 % − Eigenkapital in %) des Preises, ohne Nebenkosten.</td>
 </tr>
 
 <tr class="computed">
@@ -855,7 +1029,7 @@
 </tr>
 
 <tr class="section-header">
-    <td colspan="3" data-i18n="secCosts">💰 Jährliche Kosten und Steuern</td>
+    <td colspan="3" data-i18n="secCosts">💰 Jährliche Kosten als Eigentümer</td>
 </tr>
 
 <tr class="important-row">
@@ -887,46 +1061,77 @@
     </td>
 </tr>
 
-<tr>
-    <td data-i18n="rTaxable">Steuerbarer Mietertrag</td>
+<tr class="section-header">
+    <td colspan="3" data-i18n="secAssumptions">📊 Stattdessen mieten und anlegen</td>
+</tr>
+
+<tr class="important-row">
+    <td data-i18n="rRent">Marktmiete pro Monat (gleiche Wohnung, ohne Nebenkosten)</td>
     <td>
-        <span id="taxableRentalValue">-</span> CHF
-        <div style="margin-top:0.5em;">
-        <label><input type="checkbox" value="checked" id="liveHere" style="width:1em;display: inline-block;"><span data-i18n="liveHere">Ich werde hier wohnen</span></label>
-        </div>
-        <div style="margin-top:0.3em;">
-        <label><input type="checkbox" value="checked" id="oldBuilding" style="width:1em;display: inline-block;"><span data-i18n="oldBuilding">Gebäude älter als 20 Jahre</span></label>
-        </div>
-        <div style="margin-top:0.3em;">
-        <select id="taxRegime">
-            <option value="2029" selected data-i18n="opt2029">Ab 2029: kein Eigenmietwert</option>
-            <option value="current" data-i18n="optCurrent">Bis 2028: mit Eigenmietwert</option>
-        </select>
-        </div>
-        <div style="margin-top:0.3em; font-size: 0.9em; color: #666;">
-        <span data-i18n="maintDed">Unterhaltsabzug:</span> <span id="maintenanceDeduction">-</span> CHF (<span id="maintenanceDeductionMethod">-</span>)
-        </div>
+        <input type="text" inputmode="decimal" class="money" value="1600" id="monthlyRent"> CHF
     </td>
-    <td>
-        <span data-i18n="nTaxable">Mietertrag − Hypothekarzinsen − Unterhaltsabzug. Wenn Sie selbst darin wohnen: ab 2029 keine Einkommenssteuer mehr darauf.</span>
-        <details class="more">
-            <summary data-i18n="taxableMore">So wird gerechnet</summary>
-            <p data-i18n="taxableDetails">Unterhaltsabzug (Waadtländer Regeln, RDFIP): der höhere Wert aus Pauschale und effektiven Kosten. Die Pauschale beträgt 10 % der Bruttomieten bei einem vermieteten Gebäude (20 % wenn älter als 20 Jahre), 20 % des Mietwerts bei Eigennutzung (30 % wenn älter als 20 Jahre). <br>Effektive Kosten hier = Betriebskosten oben; das ist optimistisch, denn Rückstellungen für Abschreibungen sind nicht abzugsfähig. <br><strong>Wenn Sie selbst darin wohnen:</strong> Bis 2028 versteuern Sie einen Eigenmietwert (~70 % der Marktmiete), abzüglich Zinsen und Unterhalt. Ab 2029 (Abstimmung vom 28. September 2025) entfallen für das selbst bewohnte Eigentum der Eigenmietwert, der Zinsabzug und der Unterhaltsabzug: Das steuerbare Einkommen ist null. Ersterwerbende behalten während 10 Jahren einen begrenzten, sinkenden Zinsabzug; hier nicht modelliert. <br>Eine vermietete Liegenschaft wird in beiden Regimes gleich besteuert. Ein negatives Ergebnis senkt Ihr übriges steuerbares Einkommen. <a href="https://www.ubs.com/ch/de/services/guide/mortgages-and-financing/articles/imputed-rental-value-abolition-impact-on-renovations.html">Mehr Infos</a></p>
-        </details>
-    </td>
+    <td data-i18n="nRent">Eine einzige Miete für beide Szenarien: was Sie als Mieter zahlen und was das Objekt vermietet einbringt.</td>
 </tr>
 
 <tr>
-    <td data-i18n="rMarginal">Grenzsteuersatz Einkommen</td>
+    <td data-i18n="rGrowth">Jährliche Mieterhöhung</td>
     <td>
-        <input type="number" class="percent" value="20" step=1 id="taxesRental"> %
-        (<span id="taxesRentalValue">-</span> CHF)
+        <input type="number" class="percent" value="0.5" step=0.1 id="rentGrowth"> %
     </td>
-    <td data-i18n="nMarginal">Kombinierter Satz Bund + Kanton + Gemeinde auf Ihren letzten Einkommensfranken.</td>
+    <td data-i18n="nGrowth">Bewusst tief angesetzt. Im laufenden Mietverhältnis kann die Vermieterschaft in der Regel nur 40 % der Teuerung überwälzen, dazu Änderungen des Referenzzinssatzes. Ein Umzug bringt oft einen grösseren Sprung. Nur für «Bei Verkauf nach…» verwendet.</td>
+</tr>
+
+<tr class="important-row">
+    <td data-i18n="rStock">Jährliche Aktienrendite (wenn das Eigenkapital stattdessen angelegt wird)</td>
+    <td>
+        <input type="number" class="percent" value="5.5" step=0.5 id="stockReturn"> %
+    </td>
+    <td data-i18n="nStock">Schweizer Richtwert: ~5–7 % langfristig. Das sind Ihre Opportunitätskosten beim Kauf.</td>
+</tr>
+
+<tr class="section-header">
+    <td colspan="3" data-i18n="secSell">🔑 Späterer Verkauf</td>
+</tr>
+
+<tr>
+    <td data-i18n="rYears">Jahre bis zum Verkauf</td>
+    <td>
+        <input type="number" class="percent" value="10" min="1" max="40" step=1 id="holdingYears"> <span data-i18n="yearsUnit">Jahre</span>
+    </td>
+    <td data-i18n="nYears">Je kürzer Sie bleiben, desto stärker fallen Kaufnebenkosten und Verkaufskosten ins Gewicht. Nur für «Bei Verkauf nach…» verwendet.</td>
+</tr>
+
+<tr>
+    <td data-i18n="rSell">Verkaufskosten in % des Verkaufspreises</td>
+    <td>
+        <input type="number" class="percent" value="3" min="0" step=0.5 id="sellingCosts"> %
+    </td>
+    <td data-i18n="nSell">Was Sie als Verkäufer bezahlen: vor allem den Makler (oft 2–3 %), Inserate und Unterlagen. Nicht dasselbe wie die Kaufnebenkosten: Die Handänderungssteuer zahlt in der Regel die nächste Käuferschaft. Tiefer ansetzen, wenn Sie ohne Makler verkaufen. Nur für «Bei Verkauf nach…» verwendet.</td>
+</tr>
+
+<tr>
+    <td data-i18n="rAppr">Jährliche Wertsteigerung in % des Preises</td>
+    <td>
+        <input type="number" class="percent" value="1" step=0.1 id="speculativeAppreciation"> %
+        (<span id="speculativeAppreciationValue">-</span> CHF)
+    </td>
+    <td data-i18n="nAppr">Schweizer Immobilien kannten lange Phasen realer Stagnation; rechnen Sie vorsichtig. <a href="https://fred.stlouisfed.org/series/QCHR628BIS">Daten</a>. Dieser Wert ist sehr unsicher und regional verschieden.</td>
+</tr>
+
+<tr>
+    <td colspan="3" style="padding: 0.6em; font-size: 0.9em; color: #8a1c1c; background: #fff1f1; border-left: 4px solid #d32f2f;" data-i18n="warnAppr"><strong>Achtung:</strong> Real (inflationsbereinigt) blieben die Schweizer Immobilienpreise über lange Zeiträume etwa flach (zum Beispiel 1973–2008).</td>
 </tr>
 
 <tr class="section-header">
     <td colspan="3" data-i18n="secReturn">📈 Rendite als Renditeliegenschaft</td>
+</tr>
+
+<tr class="computed">
+    <td data-i18n="rYearlyRental">Jährlicher Mietertrag</td>
+    <td>
+        <span id="yearlyRental">-</span> CHF
+    </td>
+    <td data-i18n="nYearlyRental">Monatliche Marktmiete × 12, vor Eigentümerkosten.</td>
 </tr>
 
 <tr class="result">
@@ -967,6 +1172,38 @@
     <td data-i18n="nRoe">Cashflow / Eigenmittel (auch «Cash-on-Cash-Rendite»). Vergleichen Sie sie mit der Aktienrendite oben.</td>
 </tr>
 
+<tr>
+    <td data-i18n="rTaxable">Steuerbarer Mietertrag</td>
+    <td>
+        <span id="taxableRentalValue">-</span> CHF
+        <div style="margin-top:0.3em;">
+        <select id="taxRegime">
+            <option value="2029" selected data-i18n="opt2029">Ab 2029: kein Eigenmietwert</option>
+            <option value="current" data-i18n="optCurrent">Bis 2028: mit Eigenmietwert</option>
+        </select>
+        </div>
+        <div style="margin-top:0.3em; font-size: 0.9em; color: #666;">
+        <span data-i18n="maintDed">Unterhaltsabzug:</span> <span id="maintenanceDeduction">-</span> CHF (<span id="maintenanceDeductionMethod">-</span>)
+        </div>
+    </td>
+    <td>
+        <span data-i18n="nTaxable">Mietertrag − Hypothekarzinsen − Unterhaltsabzug. Wenn Sie selbst darin wohnen: ab 2029 keine Einkommenssteuer mehr darauf.</span>
+        <details class="more">
+            <summary data-i18n="taxableMore">So wird gerechnet</summary>
+            <p data-i18n="taxableDetails">Unterhaltsabzug (Waadtländer Regeln, RDFIP): der höhere Wert aus Pauschale und effektiven Kosten. Die Pauschale beträgt 10 % der Bruttomieten bei einem vermieteten Gebäude (20 % wenn älter als 20 Jahre), 20 % des Mietwerts bei Eigennutzung (30 % wenn älter als 20 Jahre). <br>Effektive Kosten hier = Betriebskosten oben; das ist optimistisch, denn Rückstellungen für Abschreibungen sind nicht abzugsfähig. <br><strong>Wenn Sie selbst darin wohnen:</strong> Bis 2028 versteuern Sie einen Eigenmietwert (~70 % der Marktmiete), abzüglich Zinsen und Unterhalt. Ab 2029 (Abstimmung vom 28. September 2025) entfallen für das selbst bewohnte Eigentum der Eigenmietwert, der Zinsabzug und der Unterhaltsabzug: Das steuerbare Einkommen ist null. Ersterwerbende behalten während 10 Jahren einen begrenzten, sinkenden Zinsabzug; hier nicht modelliert. <br>Eine vermietete Liegenschaft wird in beiden Regimes gleich besteuert. Ein negatives Ergebnis senkt Ihr übriges steuerbares Einkommen. <a href="https://www.ubs.com/ch/de/services/guide/mortgages-and-financing/articles/imputed-rental-value-abolition-impact-on-renovations.html">Mehr Infos</a></p>
+        </details>
+    </td>
+</tr>
+
+<tr>
+    <td data-i18n="rMarginal">Grenzsteuersatz Einkommen</td>
+    <td>
+        <input type="number" class="percent" value="20" step=1 id="taxesRental"> %
+        (<span id="taxesRentalValue">-</span> CHF)
+    </td>
+    <td data-i18n="nMarginal">Kombinierter Satz Bund + Kanton + Gemeinde auf Ihren letzten Einkommensfranken.</td>
+</tr>
+
 <tr class="computed">
     <td data-i18n="rIncomeTax">Einkommenssteuer auf dem Mietertrag</td>
     <td>
@@ -975,7 +1212,7 @@
     <td data-i18n="nIncomeTax">Steuerbarer Mietertrag × Grenzsteuersatz. Ein negativer Wert ist eine Steuerersparnis auf Ihrem übrigen Einkommen.</td>
 </tr>
 
-<tr class="result" style="background-color:#348581">
+<tr class="result result-main">
     <td><strong data-i18n="rRoeAfter">Eigenkapitalrendite nach Einkommenssteuer</strong></td>
     <td>
         <strong><span id="netReturn">-</span> %</strong>
@@ -985,19 +1222,6 @@
 
 <tr>
     <td colspan="3" style="padding: 0.5em; font-size: 0.9em; color: #666;" data-i18n="optAppr"><strong>Optional: spekulative Wertsteigerung</strong> — Die folgenden Zeilen berücksichtigen eine Wertsteigerung; sie schwankt und ist nicht garantiert.</td>
-</tr>
-
-<tr>
-    <td colspan="3" style="padding: 0.6em; font-size: 0.9em; color: #8a1c1c; background: #fff1f1; border-left: 4px solid #d32f2f;" data-i18n="warnAppr"><strong>Achtung:</strong> Real (inflationsbereinigt) blieben die Schweizer Immobilienpreise über lange Zeiträume etwa flach (zum Beispiel 1973–2008).</td>
-</tr>
-
-<tr>
-    <td data-i18n="rAppr">Jährliche Wertsteigerung in % des Preises</td>
-    <td>
-        <input type="number" class="percent" value="1" step=0.1 id="speculativeAppreciation"> %
-        (<span id="speculativeAppreciationValue">-</span> CHF)
-    </td>
-    <td data-i18n="nAppr">Schweizer Immobilien kannten lange Phasen realer Stagnation; rechnen Sie vorsichtig. <a href="https://fred.stlouisfed.org/series/QCHR628BIS">Daten</a>. Dieser Wert ist sehr unsicher und regional verschieden.</td>
 </tr>
 
 <tr class="result">
@@ -1019,7 +1243,7 @@
 <p data-i18n="howExample"><strong>Beispiel:</strong> eine Wohnung für CHF 500’000 mit 3 % Nebenkosten, 20 % Anzahlung und einer Hypothek zu 2 %, vermietet für CHF 1’600 pro Monat. Die Miete bringt CHF 19’200 pro Jahr. Bruttorendite: 19’200 / 515’000 = 3,7 %. Nach CHF 5’000 Betriebskosten und CHF 750 Liegenschaftssteuer beträgt die Nettorendite 13’450 / 515’000 = 2,6 %. Nach CHF 8’000 Zinsen bleiben CHF 5’450 auf CHF 115’000 Eigenkapital: eine Rendite von 4,7 % vor Einkommenssteuer.</p>
 <p data-i18n="howLeverage">Eine Hypothek erhöht die Rendite nur, wenn die Nettorendite über dem Hypothekarzins liegt. Liegt sie darunter, senkt jeder geliehene Franken Ihre Rendite.</p>
 
-<div class="footer-note" data-i18n="footer"><strong>Methode:</strong> Der Vergleich Kaufen / Mieten stellt die monatlichen Eigentumskosten (Hypothekarzinsen, Betriebskosten, Liegenschaftssteuer) den Mietkosten gegenüber (Miete abzüglich der Aktienrendite Ihres Eigenkapitals). Amortisationen werden nicht gezählt: Sie sind Sparen, keine Kosten. Die Einkommenssteuer fliesst nicht in diesen Vergleich ein. Der Break-even-Preis ist der Preis, bei dem beide gleich sind: Jahresmiete / (Zinssatz × Hypothekaranteil + Betriebskosten + Liegenschaftssteuer + Aktienrendite × Eigenmittelanteil). Dieselbe Schwelle gilt für eine Renditeliegenschaft: Bei diesem Preis entspricht die Eigenkapitalrendite vor Einkommenssteuer der Aktienrendite.<br><br><strong>Steuerhinweis (Schweiz):</strong> Das Stimmvolk hat die Abschaffung des Eigenmietwerts am 28. September 2025 angenommen; sie gilt ab 2029. Selbst bewohntes Eigentum verliert dann auch den Zins- und den Unterhaltsabzug. Vermietete Liegenschaften behalten die heutigen Regeln. Die Steuerzahlen folgen der Waadtländer Praxis und sind Richtwerte.<br><br><strong>Grenzen:</strong> Dies ist eine Momentaufnahme über ein Jahr. Mieterhöhungen, Zinsänderungen, die Haltedauer (die Nebenkosten sind sofort verloren) und das höhere Risiko von Aktien gegenüber der Miete sind nicht modelliert.</div>
+<div class="footer-note" data-i18n="footer"><strong>Methode:</strong> Der Vergleich Kaufen / Mieten stellt die monatlichen Eigentumskosten (Hypothekarzinsen, Betriebskosten, Liegenschaftssteuer) den Mietkosten gegenüber (Miete abzüglich der Aktienrendite Ihres Eigenkapitals). Amortisationen werden nicht gezählt: Sie sind Sparen, keine Kosten. Die Einkommenssteuer fliesst nicht in diesen Vergleich ein. Der Break-even-Preis ist der Preis, bei dem beide gleich sind: Jahresmiete / (Zinssatz × Hypothekaranteil + Betriebskosten + Liegenschaftssteuer + Aktienrendite × Eigenmittelanteil). Dieselbe Schwelle gilt für eine Renditeliegenschaft: Bei diesem Preis entspricht die Eigenkapitalrendite vor Einkommenssteuer der Aktienrendite.<br><br><strong>Steuerhinweis (Schweiz):</strong> Das Stimmvolk hat die Abschaffung des Eigenmietwerts am 28. September 2025 angenommen; sie gilt ab 2029. Selbst bewohntes Eigentum verliert dann auch den Zins- und den Unterhaltsabzug. Vermietete Liegenschaften behalten die heutigen Regeln. Die Steuerzahlen folgen der Waadtländer Praxis und sind Richtwerte.<br><br><strong>Grenzen:</strong> Der Monatsvergleich und der Break-even sind eine Momentaufnahme über ein Jahr. Mieterhöhungen, Haltedauer und der Verlust von Kaufnebenkosten und Verkaufskosten zählen nur bei «Bei Verkauf nach…». Zinsänderungen und das höhere Risiko von Aktien gegenüber der Miete sind nicht modelliert.</div>
 
 <p style="color: #666; font-size: 0.9em;"><span data-i18n="byline">Batiste Bieler, 2026. Aktualisiert als Entscheidungshilfe.</span> <a href="https://github.com/batiste/batiste.github.io">GitHub</a></p>
 
@@ -1058,6 +1282,22 @@
             rentAtBe: 'Market rent is at break-even.',
             rentGap: (p, above) => `Market rent is ${p} ${above ? 'above' : 'below'} it.`,
             perMonthSuffix: ' / month',
+            holdFlat: 'If prices stay flat',
+            holdAppr: (x) => `If prices rise ${x} a year`,
+            holdBuy: (x) => `Buying ahead by ${x}`,
+            holdRent: (x) => `Renting ahead by ${x}`,
+            holdEqual: 'Roughly equal',
+            holdEqualSub: (x) => `${x} apart. `,
+            holdFrom: (n) => `Buying pulls ahead if you stay ${n} ${n === 1 ? 'year' : 'years'} or more.`,
+            holdNever: (n) => `Renting stays ahead even after ${n} years.`,
+            hbBuy: 'Buying',
+            hbRent: 'Renting',
+            hbSale: 'Sale price',
+            hbSell: 'Selling costs',
+            hbLoan: 'Mortgage to repay',
+            hbSaved: 'Yearly savings, invested',
+            hbFunds: 'Own funds invested in stocks',
+            hbTotal: 'You end up with',
             p2rSub: (x) => `Price / yearly rent. Break-even: ${x}×; above it, renting wins.`,
             userCostNote: (total, i, o, tx, opp) => `Owning costs <strong>${total}</strong> of the price per year: ` +
                 `mortgage interest ${i} + operating expenses ${o} + property tax ${tx} + forgone stock return on own funds ${opp}. ` +
@@ -1087,6 +1327,14 @@
             thCanton: 'Canton',
             thRate: 'Rate',
             thWho: 'Levied by',
+            thTransfer: 'Transfer tax',
+            thHome: 'If you live there',
+            thNotary: 'Notary + registry',
+            feesFirst: (p) => `0% up to ${p}`,
+            feesOff: (p) => `${p} off`,
+            hintFees: (c, t, n, d) => `${c}: ${t}% transfer tax + ${n}% notary and registry + ${d}% mortgage deed.`,
+            hintFeesMax: 'Your commune may charge less.',
+            hintFeesHome: 'Includes the main-home reduction (conditions apply).',
             whoNone: 'No property tax',
             whoCanton: 'Canton',
             whoCommuneOpt: 'Commune (optional)',
@@ -1149,7 +1397,7 @@
             legAppr: 'Idem, moins la plus-value',
             legRent: 'Loyer mensuel',
             chartAria: 'Coût mensuel de la propriété comparé au loyer, selon le prix du bien',
-            chartNote: 'Le coût de la propriété augmente avec le prix, pas le loyer. Leur croisement donne le prix d’équilibre : à gauche, acheter coûte moins cher ; à droite, louer et investir coûte moins cher. Dans la bande orange, l’écart est inférieur à 50 CHF par mois : trop proche pour trancher vu les hypothèses. Survolez le graphique pour lire les valeurs. L’impôt sur le revenu n’est pas pris en compte.',
+            chartNote: 'Le coût de la propriété augmente avec le prix, pas le loyer. Leur croisement donne le prix d’équilibre : à gauche, acheter coûte moins cher ; à droite, louer et investir coûte moins cher. Dans la bande orange, l’écart est inférieur à 100 CHF par mois : trop proche pour trancher vu les hypothèses. Survolez le graphique pour lire les valeurs. L’impôt sur le revenu n’est pas pris en compte.',
             hideSummary: 'Masquer le résumé',
             hQuick: 'Acheter ou louer en bref',
             fBuying: 'Acheter :',
@@ -1159,26 +1407,26 @@
             backTop: 'Retour à la comparaison',
             hParams: 'Paramètres du bien et de l’investissement',
             paramsNote: 'Saisissez les caractéristiques du bien, les hypothèses de loyer et le rendement de vos placements.',
-            startHighlighted: 'Commencez par les lignes surlignées : ce sont elles qui pèsent le plus sur le résultat.',
+            startHighlighted: 'Commencez par les lignes marquées en jaune : ce sont elles qui pèsent le plus sur le résultat.',
             thDesc: 'Description',
             thVal: 'Valeurs',
             thNotes: 'Remarques',
             rPrice: 'Prix du bien',
             nPrice: 'Prix d’achat, sans les frais de notaire. Si le bien nécessite des travaux, ajoutez-en le coût ici.',
             rFees: 'Frais d’achat en % du prix',
-            nFees: 'Frais de notaire, acte d’achat, droits de mutation, etc. <a href="https://www.immoscout24.ch/fr/c/d/magazine-immobilier/quels-sont-les-frais-supplementaires-lors-de-l-achat-d-une-maison?a=5634">Plus d’infos</a>',
+            nFees: 'Notaire, registre foncier, droits de mutation et cédule hypothécaire. Choisissez votre canton pour reprendre une estimation ; vous pouvez la modifier.',
+            feesMore: 'Frais par canton et détails',
+            feesDetails: 'Part de l’acheteur, en % du prix. « ≤ » inclut le supplément ou le taux communal maximal. Les réductions pour la résidence principale sont soumises à des conditions (durée minimale, premier logement ou prix plafond). Les frais de notaire et de registre foncier valent pour un bien de 1 million CHF ; leur répartition peut être convenue avec le vendeur, et le pourcentage est souvent un peu plus élevé pour un bien moins cher. L’estimation ajoute 0,2 % pour une nouvelle cédule hypothécaire, plus l’impôt cantonal sur le prêt à Genève (1,365 %, réduit de moitié pour la résidence principale), à Fribourg (0,75 %) et dans le Jura (0,35 %). Les taux ont pu changer depuis : demandez un devis au notaire. <br>Sources : <a href="https://www.estv2.admin.ch/stp/ds/d-handaenderungssteuer-de.pdf">AFC, droits de mutation (législation 2022, en allemand)</a>, mis à jour pour <a href="https://www.lexfind.ch/tolv/247206/fr">Fribourg</a>, le <a href="https://rsju.jura.ch/fr/viewdocument.html?idn=20037&id=33943">Jura</a> (2024) et Genève (2026) · <a href="https://web.archive.org/web/20240806202132/https://www.preisueberwacher.admin.ch/dam/pue/de/dokumente/studien/bericht_handaenderungen_liegenschaften.pdf.download.pdf/Bericht_Hand%C3%A4nderungen%20Liegenschaften.pdf">Surveillant des prix, frais de notaire et de registre foncier 2023 (valeurs lues sur le graphique, en allemand)</a>',
             rDown: 'Apport en % du prix d’achat',
             nDown: 'Minimum en Suisse : 20 % du prix, dont au moins la moitié en fonds propres « durs » (pas du 2<sup>e</sup> pilier).',
             rOwnFunds: 'Fonds propres',
             nOwnFunds: 'Votre propre argent : l’apport en % du prix <strong>plus tous les frais d’achat</strong>. Les banques suisses prêtent sur le prix du bien uniquement ; les frais ne peuvent pas être financés par l’hypothèque. C’est un capital investi, avec un coût d’opportunité.',
             rTotalInv: 'Investissement total',
             nTotalInv: 'Prix + frais d’achat.',
-            secAssumptions: '💡 Hypothèses clés : rendement des actions et loyer',
             rStock: 'Rendement annuel des actions (si les fonds propres y étaient placés)',
             nStock: 'Référence suisse : ~5–7 % à long terme. C’est votre coût d’opportunité si vous achetez.',
             rRent: 'Loyer mensuel du marché (même logement, charges non comprises)',
             nRent: 'Un seul loyer pour les deux scénarios : ce que vous payez en tant que locataire, et ce que rapporte le bien s’il est loué.',
-            secRental: '📍 Location du bien (cas investissement)',
             rYearlyRental: 'Revenu locatif annuel',
             nYearlyRental: 'Loyer mensuel du marché × 12, avant les frais du propriétaire.',
             rInterest: 'Taux d’intérêt hypothécaire',
@@ -1195,7 +1443,6 @@
             chfPerYear: 'CHF / an',
             nAfford1: 'Les banques suisses vérifient que les charges théoriques restent sous ⅓ du revenu brut : intérêt théorique de 5 % sur l’hypothèque + 1 % du prix pour l’entretien + amortissement de la part au-delà des ⅔ du prix en 15 ans.',
             nAfford2: 'Pour un bien acheté pour être loué, les banques comptent aussi le revenu locatif : ce calcul vise surtout un logement que vous habitez.',
-            secCosts: '💰 Charges annuelles et impôts',
             rOpex: 'Frais d’exploitation en % du prix',
             nOpex: 'Assurance du bâtiment, entretien, amortissement technique, gérance, vacance, etc.',
             rPropTax: 'Impôt foncier en ‰ du prix',
@@ -1216,6 +1463,13 @@
                 'Un bien loué est imposé de la même façon dans les deux régimes. Un résultat négatif réduit vos autres revenus imposables. <a href="https://www.ubs.com/ch/de/services/guide/mortgages-and-financing/articles/imputed-rental-value-abolition-impact-on-renovations.html">Plus d’infos</a>',
             rMarginal: 'Taux marginal d’imposition',
             nMarginal: 'Taux combiné fédéral + cantonal + communal sur vos derniers francs de revenu.',
+            secProperty: '🏠 Le bien',
+            secMortgage: '🏦 Hypothèque et fonds propres',
+            secCosts: '💰 Charges annuelles du propriétaire',
+            secAssumptions: '📊 Louer et investir à la place',
+            secSell: '🔑 Revente',
+            rUse: 'Utilisation du bien',
+            nUse: 'Y habiter peut réduire les droits de mutation et l’impôt foncier dans certains cantons, et modifie l’impôt sur le revenu. L’âge du bâtiment ne change que la déduction forfaitaire d’entretien.',
             secReturn: '📈 Rendement comme investissement locatif',
             rGross: 'Rendement brut',
             nGross: 'Revenu locatif / investissement total, comme si le bien était acheté sans hypothèque. Le chiffre standard du marché, comparable aux annonces et aux études publiques.',
@@ -1237,7 +1491,7 @@
             nRoeAppr: 'Seulement si vous croyez à cette estimation de plus-value.',
             footer: '<strong>Méthode :</strong> la comparaison acheter / louer met en regard le coût mensuel de la propriété (intérêts hypothécaires, frais d’exploitation, impôt foncier) et celui de la location (loyer moins le rendement en actions de vos fonds propres). L’amortissement n’est pas compté : c’est de l’épargne, pas un coût. L’impôt sur le revenu n’entre pas dans cette comparaison. Le prix d’équilibre est le prix auquel les deux sont égaux : loyer annuel / (taux d’intérêt × part hypothécaire + frais d’exploitation + impôt foncier + rendement des actions × part de fonds propres). Le même seuil vaut pour un investissement locatif : à ce prix, le rendement des fonds propres avant impôt sur le revenu égale le rendement des actions.' +
                 '<br><br><strong>Note fiscale (Suisse) :</strong> le peuple a accepté la suppression de la valeur locative le 28 septembre 2025 ; elle entre en vigueur en 2029. Le logement occupé par son propriétaire perd alors aussi les déductions d’intérêts et d’entretien. Les biens loués gardent les règles actuelles. Les chiffres fiscaux suivent la pratique vaudoise et sont indicatifs.' +
-                '<br><br><strong>Limites :</strong> il s’agit d’un instantané sur une année. Les hausses de loyer, les variations de taux, la durée de détention (les frais sont perdus d’emblée) et le risque plus élevé des actions par rapport au loyer ne sont pas modélisés.',
+                '<br><br><strong>Limites :</strong> la comparaison mensuelle et le prix d’équilibre sont un instantané sur une année. Les hausses de loyer, la durée de détention et la perte des frais d’achat et de vente ne comptent que dans « Si vous revendez après… ». Les variations de taux et le risque plus élevé des actions par rapport au loyer ne sont pas modélisés.',
             byline: 'Batiste Bieler, 2026. Mis à jour pour l’aide à la décision financière.',
 
             affordLabel: (p, ok) => `${p} du revenu ${ok ? '✓ sous ⅓' : '✗ au-dessus de ⅓'}`,
@@ -1262,6 +1516,33 @@
             rentAtBe: 'Le loyer du marché est au point d’équilibre.',
             rentGap: (p, above) => `Le loyer du marché est ${p} ${above ? 'au-dessus' : 'en dessous'}.`,
             perMonthSuffix: ' / mois',
+            holdFlat: 'Si les prix stagnent',
+            holdAppr: (x) => `Si les prix montent de ${x} par an`,
+            holdBuy: (x) => `Acheter : ${x} de plus`,
+            holdRent: (x) => `Louer : ${x} de plus`,
+            holdEqual: 'À peu près égal',
+            holdEqualSub: (x) => `${x} d’écart. `,
+            holdFrom: (n) => `Acheter devient plus avantageux à partir de ${n} ${n === 1 ? 'an' : 'ans'}.`,
+            holdNever: (n) => `Louer reste plus avantageux même après ${n} ans.`,
+            hHold: 'Si vous revendez après <span class="hold-years">10</span> ans',
+            holdNote: 'Ce qu’il vous reste à la fin dans chaque cas. Les frais d’achat et de vente favorisent la location, surtout si vous revendez tôt. La hausse des loyers et des prix favorise l’achat. Celui qui paie le moins chaque année place la différence au rendement des actions.',
+            holdMore: 'Voir le calcul',
+            holdLimits: 'Le montant de l’hypothèque et son taux restent constants. L’entretien et l’impôt foncier suivent le prix du bien. L’impôt sur le gain immobilier, l’impôt sur le revenu et une éventuelle pénalité de résiliation de l’hypothèque ne sont pas pris en compte.',
+            hbBuy: 'Acheter',
+            hbRent: 'Louer',
+            hbSale: 'Prix de vente',
+            hbSell: 'Frais de vente',
+            hbLoan: 'Hypothèque à rembourser',
+            hbSaved: 'Économies annuelles placées',
+            hbFunds: 'Fonds propres placés en actions',
+            hbTotal: 'Il vous reste',
+            rGrowth: 'Hausse annuelle du loyer',
+            nGrowth: 'Volontairement basse. En cours de bail, un propriétaire ne peut en général répercuter que 40 % de l’inflation, plus les variations du taux hypothécaire de référence. Un déménagement entraîne souvent une hausse plus forte. Utilisée uniquement dans « Si vous revendez après… ».',
+            rYears: 'Années avant la revente',
+            yearsUnit: 'ans',
+            nYears: 'Plus la durée est courte, plus les frais d’achat et de vente pèsent. Utilisé uniquement dans « Si vous revendez après… ».',
+            rSell: 'Frais de vente en % du prix de vente',
+            nSell: 'Ce que vous payez comme vendeur : surtout le courtier (souvent 2 à 3 %), les annonces et les documents. À ne pas confondre avec les frais d’achat : les droits de mutation sont normalement payés par le prochain acheteur. Réduisez ce taux si vous vendez sans courtier. Utilisé uniquement dans « Si vous revendez après… ».',
             p2rSub: (x) => `Prix / loyer annuel. Équilibre : ${x}× ; au-delà, louer est plus avantageux.`,
             userCostNote: (total, i, o, tx, opp) => `La propriété coûte <strong>${total}</strong> du prix par an : ` +
                 `intérêts hypothécaires ${i} + frais d’exploitation ${o} + impôt foncier ${tx} + rendement en actions perdu sur les fonds propres ${opp}. ` +
@@ -1271,7 +1552,7 @@
             cBuyCheaper: 'Acheter : moins cher',
             cRentCheaper: 'Acheter : plus cher',
             tipEqual: (x) => `À peu près égal (${x} / mois d’écart)`,
-            legBand: 'À peu près égal (± 50 CHF / mois)',
+            legBand: 'À peu près égal (± 100 CHF / mois)',
             cYAxis: 'CHF / mois',
             cXAxis: 'Prix du bien (CHF)',
             cYourPrice: 'Votre prix',
@@ -1292,6 +1573,14 @@
             thCanton: 'Canton',
             thRate: 'Taux',
             thWho: 'Prélevé par',
+            thTransfer: 'Droits de mutation',
+            thHome: 'Si vous y habitez',
+            thNotary: 'Notaire + registre foncier',
+            feesFirst: (p) => `0 % jusqu’à ${p}`,
+            feesOff: (p) => `${p} de moins`,
+            hintFees: (c, t, n, d) => `${c} : ${t} % de droits de mutation + ${n} % notaire et registre foncier + ${d} % cédule hypothécaire.`,
+            hintFeesMax: 'Votre commune peut prélever moins.',
+            hintFeesHome: 'Réduction pour résidence principale incluse (sous conditions).',
             whoNone: 'Pas d’impôt foncier',
             whoCanton: 'Canton',
             whoCommuneOpt: 'Commune (facultatif)',
@@ -1357,7 +1646,7 @@
             legAppr: 'Dasselbe, abzüglich Wertsteigerung',
             legRent: 'Monatsmiete',
             chartAria: 'Monatliche Eigentumskosten im Vergleich zur Miete, nach Kaufpreis',
-            chartNote: 'Die Eigentumskosten steigen mit dem Preis, die Miete nicht. Wo sich die Linien kreuzen, liegt der Break-even-Preis: links davon ist Kaufen günstiger, rechts davon Mieten und Anlegen. Im orangen Band liegt die Differenz unter 50 CHF pro Monat: zu knapp für ein klares Urteil, gemessen an den Annahmen. Fahren Sie über die Grafik, um Werte abzulesen. Die Einkommenssteuer ist nicht berücksichtigt.',
+            chartNote: 'Die Eigentumskosten steigen mit dem Preis, die Miete nicht. Wo sich die Linien kreuzen, liegt der Break-even-Preis: links davon ist Kaufen günstiger, rechts davon Mieten und Anlegen. Im orangen Band liegt die Differenz unter 100 CHF pro Monat: zu knapp für ein klares Urteil, gemessen an den Annahmen. Fahren Sie über die Grafik, um Werte abzulesen. Die Einkommenssteuer ist nicht berücksichtigt.',
             hideSummary: 'Zusammenfassung ausblenden',
             hQuick: 'Kaufen oder Mieten – kurz',
             fBuying: 'Kaufen:',
@@ -1374,19 +1663,19 @@
             rPrice: 'Kaufpreis der Liegenschaft',
             nPrice: 'Kaufpreis ohne Notariatskosten. Braucht das Objekt Renovationen, rechnen Sie deren Kosten hier dazu.',
             rFees: 'Kaufnebenkosten in % des Preises',
-            nFees: 'Notariats- und Grundbuchgebühren, Handänderungssteuer usw. <a href="https://www.immoscout24.ch/fr/c/d/magazine-immobilier/quels-sont-les-frais-supplementaires-lors-de-l-achat-d-une-maison?a=5634">Mehr Infos</a>',
+            nFees: 'Notariat, Grundbuch, Handänderungssteuer und Schuldbrief. Wählen Sie Ihren Kanton, um eine Schätzung zu übernehmen; Sie können sie überschreiben.',
+            feesMore: 'Nebenkosten nach Kanton und Details',
+            feesDetails: 'Anteil der Käuferschaft, in % des Preises. «≤» enthält den maximalen Gemeindezuschlag oder -satz. Ermässigungen für den Hauptwohnsitz sind an Bedingungen geknüpft (Mindestdauer, erstes Eigenheim oder Preisgrenze). Notariats- und Grundbuchgebühren gelten für eine Liegenschaft von CHF 1 Million; die Aufteilung mit der Verkäuferschaft ist Vereinbarungssache, und bei günstigeren Objekten ist der Prozentsatz oft etwas höher. Die Schätzung enthält zusätzlich 0,2 % für einen neuen Schuldbrief sowie die kantonale Abgabe auf dem Darlehen in Genf (1,365 %, für den Hauptwohnsitz halbiert), Freiburg (0,75 %) und Jura (0,35 %). Die Sätze können sich seither geändert haben: Verlangen Sie eine Offerte vom Notariat. <br>Quellen: <a href="https://www.estv2.admin.ch/stp/ds/d-handaenderungssteuer-de.pdf">ESTV, Handänderungssteuer (Gesetzgebung 2022)</a>, aktualisiert für <a href="https://www.lexfind.ch/tolv/247206/fr">Freiburg</a>, <a href="https://rsju.jura.ch/fr/viewdocument.html?idn=20037&id=33943">Jura</a> (2024) und Genf (2026) · <a href="https://web.archive.org/web/20240806202132/https://www.preisueberwacher.admin.ch/dam/pue/de/dokumente/studien/bericht_handaenderungen_liegenschaften.pdf.download.pdf/Bericht_Hand%C3%A4nderungen%20Liegenschaften.pdf">Preisüberwacher, Notariats- und Grundbuchgebühren 2023 (Werte aus dem Diagramm abgelesen)</a>',
             rDown: 'Eigenkapital in % des Kaufpreises',
             nDown: 'Minimum in der Schweiz: 20 % des Preises, davon mindestens die Hälfte «hartes» Eigenkapital (nicht aus der Pensionskasse).',
             rOwnFunds: 'Eigenmittel',
             nOwnFunds: 'Ihr eigenes Geld: Eigenkapital in % des Preises <strong>plus alle Kaufnebenkosten</strong>. Schweizer Banken finanzieren nur den Kaufpreis; Nebenkosten lassen sich nicht über die Hypothek finanzieren. Dieses Kapital ist investiert und hat Opportunitätskosten.',
             rTotalInv: 'Gesamtinvestition',
             nTotalInv: 'Preis + Kaufnebenkosten.',
-            secAssumptions: '💡 Zentrale Annahmen: Aktienrendite und Miete',
             rStock: 'Jährliche Aktienrendite (wenn das Eigenkapital stattdessen angelegt wird)',
             nStock: 'Schweizer Richtwert: ~5–7 % langfristig. Das sind Ihre Opportunitätskosten beim Kauf.',
             rRent: 'Marktmiete pro Monat (gleiche Wohnung, ohne Nebenkosten)',
             nRent: 'Eine einzige Miete für beide Szenarien: was Sie als Mieter zahlen und was das Objekt vermietet einbringt.',
-            secRental: '📍 Vermietung (Anlagefall)',
             rYearlyRental: 'Jährlicher Mietertrag',
             nYearlyRental: 'Monatliche Marktmiete × 12, vor Eigentümerkosten.',
             rInterest: 'Hypothekarzins',
@@ -1403,7 +1692,6 @@
             chfPerYear: 'CHF / Jahr',
             nAfford1: 'Schweizer Banken prüfen, ob die kalkulatorischen Kosten unter ⅓ des Bruttoeinkommens bleiben: 5 % kalkulatorischer Zins auf der Hypothek + 1 % des Preises für Unterhalt + Amortisation des Teils über ⅔ des Preises innert 15 Jahren.',
             nAfford2: 'Bei einer Renditeliegenschaft rechnen die Banken auch den Mietertrag ein; diese Prüfung betrifft vor allem selbst bewohntes Eigentum.',
-            secCosts: '💰 Jährliche Kosten und Steuern',
             rOpex: 'Betriebskosten in % des Preises',
             nOpex: 'Gebäudeversicherung, Unterhalt, Abschreibungen, Verwaltung, Leerstand usw.',
             rPropTax: 'Liegenschaftssteuer in ‰ des Preises',
@@ -1424,6 +1712,13 @@
                 'Eine vermietete Liegenschaft wird in beiden Regimes gleich besteuert. Ein negatives Ergebnis senkt Ihr übriges steuerbares Einkommen. <a href="https://www.ubs.com/ch/de/services/guide/mortgages-and-financing/articles/imputed-rental-value-abolition-impact-on-renovations.html">Mehr Infos</a>',
             rMarginal: 'Grenzsteuersatz Einkommen',
             nMarginal: 'Kombinierter Satz Bund + Kanton + Gemeinde auf Ihren letzten Einkommensfranken.',
+            secProperty: '🏠 Die Liegenschaft',
+            secMortgage: '🏦 Hypothek und Eigenkapital',
+            secCosts: '💰 Jährliche Kosten als Eigentümer',
+            secAssumptions: '📊 Stattdessen mieten und anlegen',
+            secSell: '🔑 Späterer Verkauf',
+            rUse: 'Nutzung der Liegenschaft',
+            nUse: 'Eigennutzung kann in einigen Kantonen die Handänderungssteuer und die Liegenschaftssteuer senken und ändert die Einkommenssteuer. Das Alter des Gebäudes ändert nur den Pauschalabzug für den Unterhalt.',
             secReturn: '📈 Rendite als Renditeliegenschaft',
             rGross: 'Bruttorendite',
             nGross: 'Mietertrag / Gesamtinvestition, als ob ohne Hypothek gekauft. Die übliche Marktkennzahl, vergleichbar mit Inseraten und öffentlichen Berichten.',
@@ -1445,7 +1740,7 @@
             nRoeAppr: 'Nur wenn Sie an diese Schätzung der Wertsteigerung glauben.',
             footer: '<strong>Methode:</strong> Der Vergleich Kaufen / Mieten stellt die monatlichen Eigentumskosten (Hypothekarzinsen, Betriebskosten, Liegenschaftssteuer) den Mietkosten gegenüber (Miete abzüglich der Aktienrendite Ihres Eigenkapitals). Amortisationen werden nicht gezählt: Sie sind Sparen, keine Kosten. Die Einkommenssteuer fliesst nicht in diesen Vergleich ein. Der Break-even-Preis ist der Preis, bei dem beide gleich sind: Jahresmiete / (Zinssatz × Hypothekaranteil + Betriebskosten + Liegenschaftssteuer + Aktienrendite × Eigenmittelanteil). Dieselbe Schwelle gilt für eine Renditeliegenschaft: Bei diesem Preis entspricht die Eigenkapitalrendite vor Einkommenssteuer der Aktienrendite.' +
                 '<br><br><strong>Steuerhinweis (Schweiz):</strong> Das Stimmvolk hat die Abschaffung des Eigenmietwerts am 28. September 2025 angenommen; sie gilt ab 2029. Selbst bewohntes Eigentum verliert dann auch den Zins- und den Unterhaltsabzug. Vermietete Liegenschaften behalten die heutigen Regeln. Die Steuerzahlen folgen der Waadtländer Praxis und sind Richtwerte.' +
-                '<br><br><strong>Grenzen:</strong> Dies ist eine Momentaufnahme über ein Jahr. Mieterhöhungen, Zinsänderungen, die Haltedauer (die Nebenkosten sind sofort verloren) und das höhere Risiko von Aktien gegenüber der Miete sind nicht modelliert.',
+                '<br><br><strong>Grenzen:</strong> Der Monatsvergleich und der Break-even sind eine Momentaufnahme über ein Jahr. Mieterhöhungen, Haltedauer und der Verlust von Kaufnebenkosten und Verkaufskosten zählen nur bei «Bei Verkauf nach…». Zinsänderungen und das höhere Risiko von Aktien gegenüber der Miete sind nicht modelliert.',
             byline: 'Batiste Bieler, 2026. Aktualisiert als Entscheidungshilfe.',
 
             affordLabel: (p, ok) => `${p} des Einkommens ${ok ? '✓ unter ⅓' : '✗ über ⅓'}`,
@@ -1470,6 +1765,33 @@
             rentAtBe: 'Die Marktmiete liegt beim Break-even.',
             rentGap: (p, above) => `Die Marktmiete liegt ${p} ${above ? 'darüber' : 'darunter'}.`,
             perMonthSuffix: ' / Monat',
+            holdFlat: 'Bei gleichbleibenden Preisen',
+            holdAppr: (x) => `Bei ${x} Preisanstieg pro Jahr`,
+            holdBuy: (x) => `Kaufen: ${x} mehr`,
+            holdRent: (x) => `Mieten: ${x} mehr`,
+            holdEqual: 'Etwa gleich',
+            holdEqualSub: (x) => `${x} Unterschied. `,
+            holdFrom: (n) => `Kaufen lohnt sich ab ${n} ${n === 1 ? 'Jahr' : 'Jahren'}.`,
+            holdNever: (n) => `Mieten bleibt auch nach ${n} Jahren im Vorteil.`,
+            hHold: 'Bei Verkauf nach <span class="hold-years">10</span> Jahren',
+            holdNote: 'Was Ihnen am Ende jeweils bleibt. Kaufnebenkosten und Verkaufskosten sprechen fürs Mieten, vor allem bei frühem Verkauf. Steigende Mieten und Preise sprechen fürs Kaufen. Wer pro Jahr weniger zahlt, legt die Differenz zur Aktienrendite an.',
+            holdMore: 'Berechnung anzeigen',
+            holdLimits: 'Hypothekarbetrag und Zinssatz bleiben konstant. Unterhalt und Liegenschaftssteuer folgen dem Preis der Liegenschaft. Grundstückgewinnsteuer, Einkommenssteuer und eine allfällige Vorfälligkeitsentschädigung sind nicht berücksichtigt.',
+            hbBuy: 'Kaufen',
+            hbRent: 'Mieten',
+            hbSale: 'Verkaufspreis',
+            hbSell: 'Verkaufskosten',
+            hbLoan: 'Zurückzuzahlende Hypothek',
+            hbSaved: 'Jährliche Ersparnis, angelegt',
+            hbFunds: 'Eigenkapital in Aktien angelegt',
+            hbTotal: 'Ihnen bleiben',
+            rGrowth: 'Jährliche Mieterhöhung',
+            nGrowth: 'Bewusst tief angesetzt. Im laufenden Mietverhältnis kann die Vermieterschaft in der Regel nur 40 % der Teuerung überwälzen, dazu Änderungen des Referenzzinssatzes. Ein Umzug bringt oft einen grösseren Sprung. Nur für «Bei Verkauf nach…» verwendet.',
+            rYears: 'Jahre bis zum Verkauf',
+            yearsUnit: 'Jahre',
+            nYears: 'Je kürzer Sie bleiben, desto stärker fallen Kaufnebenkosten und Verkaufskosten ins Gewicht. Nur für «Bei Verkauf nach…» verwendet.',
+            rSell: 'Verkaufskosten in % des Verkaufspreises',
+            nSell: 'Was Sie als Verkäufer bezahlen: vor allem den Makler (oft 2–3 %), Inserate und Unterlagen. Nicht dasselbe wie die Kaufnebenkosten: Die Handänderungssteuer zahlt in der Regel die nächste Käuferschaft. Tiefer ansetzen, wenn Sie ohne Makler verkaufen. Nur für «Bei Verkauf nach…» verwendet.',
             p2rSub: (x) => `Preis / Jahresmiete. Break-even: ${x}×; darüber gewinnt Mieten.`,
             userCostNote: (total, i, o, tx, opp) => `Eigentum kostet <strong>${total}</strong> des Preises pro Jahr: ` +
                 `Hypothekarzinsen ${i} + Betriebskosten ${o} + Liegenschaftssteuer ${tx} + entgangene Aktienrendite auf den Eigenmitteln ${opp}. ` +
@@ -1479,7 +1801,7 @@
             cBuyCheaper: 'Kaufen: günstiger',
             cRentCheaper: 'Kaufen: teurer',
             tipEqual: (x) => `Etwa gleich (${x} / Monat Differenz)`,
-            legBand: 'Etwa gleich (± 50 CHF / Monat)',
+            legBand: 'Etwa gleich (± 100 CHF / Monat)',
             cYAxis: 'CHF / Monat',
             cXAxis: 'Kaufpreis (CHF)',
             cYourPrice: 'Ihr Preis',
@@ -1500,6 +1822,14 @@
             thCanton: 'Kanton',
             thRate: 'Satz',
             thWho: 'Erhoben von',
+            thTransfer: 'Handänderungssteuer',
+            thHome: 'Bei Eigennutzung',
+            thNotary: 'Notariat + Grundbuch',
+            feesFirst: (p) => `0 % bis ${p}`,
+            feesOff: (p) => `${p} Abzug`,
+            hintFees: (c, t, n, d) => `${c}: ${t} % Handänderungssteuer + ${n} % Notariat und Grundbuch + ${d} % Schuldbrief.`,
+            hintFeesMax: 'Ihre Gemeinde verlangt eventuell weniger.',
+            hintFeesHome: 'Ermässigung für den Hauptwohnsitz eingerechnet (mit Bedingungen).',
             whoNone: 'Keine Liegenschaftssteuer',
             whoCanton: 'Kanton',
             whoCommuneOpt: 'Gemeinde (fakultativ)',
@@ -1550,6 +1880,8 @@
         })
         renderCantonTable()
         updateCantonHint()
+        renderFeesTable()
+        updateFees()
         renderRateSelect()
         updateRateHint()
     }
@@ -1602,6 +1934,7 @@
             .sort(function(a, b) { return a.c.localeCompare(b.c) })
             .map(function(k) { return `<option value="${k.c}">${k.c}</option>` }).join('')
         sel.value = 'VD'
+        cantonMirrors.forEach(function(m) { m.innerHTML = sel.innerHTML })
     }
     function renderCantonTable() {
         const none = CANTONS.filter(function(k) { return k.type === 'none' }).map(function(k) { return k.c })
@@ -1632,6 +1965,95 @@
         const k = findCanton(get('canton').value)
         if (k) get('propertyTax').value = cantonRate(k, get('liveHere').checked)
         updateCantonHint()
+    }
+
+    // ===== BUYING FEES BY CANTON =====
+    // t: transfer tax paid by the buyer, in % (BL, OW, AR: half of the tax, the
+    //    seller owes the rest). Source: ESTV, Handänderungssteuer (law as of 2022).
+    //    max: includes the highest communal surcharge or rate.
+    // home: rate for an owner-occupied main home, where reduced.
+    // free: main home, first CHF exempt. off: main home, CHF deducted from the
+    //    tax, up to the price limit.
+    // to: highest rate, where it rises with the price (see baseTransferTax).
+    // deed: cantonal tax on the mortgage deed, in % of the loan.
+    // Newer than the ESTV document: FR (LDMG, March 2024), JU (RSJU 215.326.2,
+    //    March 2024), GE (Casatax amounts, March 2026).
+    // n: notary + land registry in % for a CHF 1 million property, read from the
+    //    chart in the Preisüberwacher report (2023).
+    const MORTGAGE_DEED = 0.2
+    const FEES = {
+        AG: { t: 0, n: 0.72 }, AI: { t: 1, n: 0.2 }, AR: { t: 1, max: true, n: 0.1 },
+        BE: { t: 1.8, free: 800000, n: 0.39 }, BL: { t: 1.25, home: 0, n: 0.19 },
+        BS: { t: 3, home: 1.5, n: 0.35 }, FR: { t: 3, max: true, free: 500000, n: 0.35, deed: 0.75 },
+        GE: { t: 3, off: 20924, limit: 1394928, n: 0.77, deed: 1.365 }, GL: { t: 0, n: 0.52 },
+        GR: { t: 2, max: true, n: 0.2 }, JU: { t: 2.5, to: 3.2, n: 0.5, deed: 0.35 },
+        LU: { t: 1.5, n: 0.47 }, NE: { t: 3.3, home: 2.2, n: 0.43 }, NW: { t: 1, n: 0.28 },
+        OW: { t: 0.75, n: 0.34 }, SG: { t: 1, n: 0.4 }, SH: { t: 0, n: 0.7 },
+        SO: { t: 2.2, home: 0, n: 0.24 }, SZ: { t: 0, n: 0.13 }, TG: { t: 1, n: 0.5 },
+        TI: { t: 0.96, n: 0.44 }, UR: { t: 0, n: 0.45 }, VD: { t: 3.3, max: true, n: 0.35 },
+        VS: { t: 1.5, to: 2.25, max: true, n: 0.59 }, ZG: { t: 0, n: 0.35 }, ZH: { t: 0, n: 0.2 },
+    }
+    // The estimate follows canton, price and "I will live here" until the user types a value.
+    let feesAuto = true
+    const cantonMirrors = document.querySelectorAll('.canton-mirror')
+    // Transfer tax without any main-home reduction, in % of the price.
+    function baseTransferTax(c) {
+        const price = getValue('price')
+        // JU: 2.5%, then 3.2% on the part above 1 million.
+        if (c === 'JU' && price > 1e6) return (2.5 * 1e6 + 3.2 * (price - 1e6)) / price
+        // VS: 1%, 1.3% or 1.5% of the whole price, plus up to half for the commune.
+        if (c === 'VS') return 1.5 * (price <= 500000 ? 1 : price <= 1e6 ? 1.3 : 1.5)
+        return FEES[c].t
+    }
+    function transferTax(c) {
+        const f = FEES[c]
+        const price = getValue('price')
+        const base = baseTransferTax(c)
+        if (!get('liveHere').checked || !(price > 0)) return base
+        if ('home' in f) return f.home
+        // FR, first home: CHF 500'000 exempt up to 1 million, 250'000 up to 1.5 million.
+        const free = c === 'FR' ? (price <= 1e6 ? 500000 : price <= 1.5e6 ? 250000 : 0) : f.free
+        if (free) return base * Math.max(0, price - free) / price
+        if (f.off && price <= f.limit) return Math.max(0, base - f.off / price * 100)
+        return base
+    }
+    // Mortgage deed in % of the price: flat estimate + cantonal tax on the loan.
+    function mortgageDeed(c) {
+        const f = FEES[c]
+        const loanShare = Math.max(0, 1 - getValue('downPayment') / 100)
+        // GE halves the tax for a main home under the same price limit.
+        const half = c === 'GE' && get('liveHere').checked && getValue('price') <= f.limit
+        return MORTGAGE_DEED + (f.deed || 0) * (half ? 0.5 : 1) * loanShare
+    }
+    function estimateFees() {
+        const c = get('canton').value
+        return FEES[c] ? Math.round((transferTax(c) + FEES[c].n + mortgageDeed(c)) * 10 + 1e-6) / 10 : null
+    }
+    function updateFees() {
+        const c = get('canton').value
+        const f = FEES[c]
+        cantonMirrors.forEach(function(m) { m.value = c })
+        if (f && feesAuto) get('buyingFees').value = estimateFees()
+        let hint = ''
+        if (f) {
+            const t = transferTax(c)
+            hint = tr('hintFees', c, num(round2(t)), num(f.n), num(round2(mortgageDeed(c))))
+            if (f.max && t > 0) hint += ' ' + tr('hintFeesMax')
+            if (t < baseTransferTax(c)) hint += ' ' + tr('hintFeesHome')
+        }
+        get('feesHint').textContent = hint
+    }
+    function renderFeesTable() {
+        const pc = function(x) { return num(x) + (lang === 'en' ? '%' : ' %') }
+        const rows = Object.keys(FEES).sort().map(function(c) {
+            const f = FEES[c]
+            const home = 'home' in f ? pc(f.home)
+                : f.free ? tr('feesFirst', formatCHF(f.free))
+                : f.off ? tr('feesOff', formatCHF(f.off)) : ''
+            return `<tr><td>${c}</td><td>${f.t ? (f.max ? '≤ ' : '') + (f.to ? num(f.t) + '–' + pc(f.to) : pc(f.t)) : '–'}</td><td>${home}</td><td>${pc(f.n)}</td></tr>`
+        })
+        get('feesTable').innerHTML = `<table class="rate-table"><tr><th>${tr('thCanton')}</th><th>${tr('thTransfer')}</th><th>${tr('thHome')}</th><th>${tr('thNotary')}</th></tr>${rows.join('')}</table>`
+        cantonMirrors.forEach(function(m) { m.options[0].textContent = tr('cantonPick') })
     }
 
     // ===== MARKET MORTGAGE RATES (SNB, from rates.js) =====
@@ -1726,7 +2148,77 @@
     }
 
     // Below this monthly difference (CHF), buying and renting count as roughly equal.
-    const EQUAL_MARGIN = 50
+    const EQUAL_MARGIN = 100
+
+    // ===== HOLDING PERIOD: what buying and renting leave you with after `years` =====
+    // The buyer sells, pays the selling costs and repays the mortgage. The renter
+    // invested the own funds (down payment + buying fees). Each year, whoever pays
+    // less invests the difference at the stock return.
+    const MAX_YEARS = 40
+    function holdOutcome(o, years, priceGrowth) {
+        let value = o.price
+        let rent = o.yearlyRent
+        let funds = o.ownFunds
+        let buyerSaved = 0
+        let renterSaved = 0
+        for (let y = 0; y < years; y++) {
+            const owning = o.interest + o.runningRate * value
+            funds *= 1 + o.stockReturn
+            buyerSaved = buyerSaved * (1 + o.stockReturn) + Math.max(0, rent - owning)
+            renterSaved = renterSaved * (1 + o.stockReturn) + Math.max(0, owning - rent)
+            value *= 1 + priceGrowth
+            rent *= 1 + o.rentGrowth
+        }
+        const selling = value * o.sellingCosts
+        const buy = value - selling - o.mortgage + buyerSaved
+        const renting = funds + renterSaved
+        return { value, selling, buyerSaved, funds, renterSaved, buy, renting, diff: buy - renting }
+    }
+    function updateHoldBox(o, priceGrowth) {
+        const years = Math.min(MAX_YEARS, Math.max(1, Math.round(getValue('holdingYears')) || 1))
+        document.querySelectorAll('.hold-years').forEach(function(el) { el.textContent = years })
+        function tile(id, growth) {
+            const res = holdOutcome(o, years, growth)
+            const gap = formatCHF(Math.abs(res.diff))
+            const equal = Math.abs(res.diff) <= EQUAL_MARGIN * 12 * years
+            setInner(id + 'Value', equal ? tr('holdEqual') : tr(res.diff > 0 ? 'holdBuy' : 'holdRent', gap))
+            let from = 1
+            while (from <= MAX_YEARS && holdOutcome(o, from, growth).diff <= 0) from++
+            setInner(id + 'Sub', (equal ? tr('holdEqualSub', gap) : '')
+                + (from <= MAX_YEARS ? tr('holdFrom', from) : tr('holdNever', MAX_YEARS)))
+            return res
+        }
+        const cols = [tile('holdFlat', 0)]
+        setInner('heroFlat', get('holdFlatValue').textContent)
+        get('heroApprRow').style.display = priceGrowth !== 0 ? '' : 'none'
+        const heads = [tr('holdFlat')]
+        get('holdApprTile').style.display = priceGrowth !== 0 ? '' : 'none'
+        if (priceGrowth !== 0) {
+            heads.push(tr('holdAppr', pct(priceGrowth)))
+            setInner('holdApprLabel', heads[1])
+            cols.push(tile('holdAppr', priceGrowth))
+            setInner('heroApprLabel', heads[1])
+            setInner('heroAppr', get('holdApprValue').textContent)
+        }
+        const row = function(key, value, sign, cls) {
+            return `<tr class="${cls || ''}"><td>${sign}${tr(key)}</td>${cols.map(function(c) { return `<td>${formatCHF(value(c))}</td>` }).join('')}</tr>`
+        }
+        const head = function(key) {
+            return `<tr><th>${tr(key)}</th>${heads.map(function(h) { return `<th>${h}</th>` }).join('')}</tr>`
+        }
+        get('holdTable').innerHTML = '<table class="hold-table">'
+            + head('hbBuy')
+            + row('hbSale', function(c) { return c.value }, '')
+            + row('hbSell', function(c) { return c.selling }, '− ')
+            + row('hbLoan', function() { return o.mortgage }, '− ')
+            + row('hbSaved', function(c) { return c.buyerSaved }, '+ ')
+            + row('hbTotal', function(c) { return c.buy }, '= ', 'hold-total')
+            + head('hbRent')
+            + row('hbFunds', function(c) { return c.funds }, '')
+            + row('hbSaved', function(c) { return c.renterSaved }, '+ ')
+            + row('hbTotal', function(c) { return c.renting }, '= ', 'hold-total')
+            + '</table>'
+    }
 
     // Latest chart state, read by the hover handler.
     let chartState = null
@@ -1865,16 +2357,27 @@
 
         if (monthlyRent > 0 && objectPrice > 0 && userCost > 0) {
             comparisonResults.style.display = 'grid'
-            verdictBox.style.display = 'block'
+            verdictBox.style.display = ''
             hasResults = true
             breakevenBox.style.display = 'block'
+            get('holdBox').style.display = 'block'
+            updateHoldBox({
+                price: objectPrice,
+                ownFunds: downPayment,
+                mortgage: mortgage,
+                interest: chargeInterest,
+                runningRate: operatingExpensePercent + propertyTax,
+                yearlyRent: yearlyRental,
+                rentGrowth: getValue('rentGrowth') / 100,
+                sellingCosts: getValue('sellingCosts') / 100,
+                stockReturn: stockReturn,
+            }, appreciation)
 
             // Reset visual states
             buyingBox.classList.remove('winner')
             rentingBox.classList.remove('winner')
-            verdictBox.classList.remove('buying-wins', 'renting-wins')
-            verdictBox.style.backgroundColor = ''
-            verdictBox.style.borderLeft = ''
+            verdictBox.classList.remove('buying-wins', 'renting-wins', 'equal')
+            get('heroBreakeven').innerText = isFinite(breakevenPrice) ? formatCHF(breakevenPrice) : '-'
             get('floatingBuyingCost').innerText = formatCHF(monthlyRealCostBuying)
             get('floatingRentingCost').innerText = formatCHF(monthlyRealCostRenting)
             get('floatingBreakeven').innerText = formatCHF(breakevenPrice)
@@ -1887,14 +2390,12 @@
                 get('floatingVerdict').innerText = tr('buyFloat', formatCHF(Math.abs(delta)))
             } else if (delta < -EQUAL_MARGIN) { // Renting is clearly better
                 rentingBox.classList.add('winner')
-                verdictBox.style.backgroundColor = '#f5f5f5'
-                verdictBox.style.borderLeft = '4px solid #9e9e9e'
+                verdictBox.classList.add('renting-wins')
                 get('verdictTitle').innerText = tr('rentBetter')
                 get('verdictText').innerText = tr('rentSaves', formatCHF(Math.abs(delta)))
                 get('floatingVerdict').innerText = tr('rentFloat', formatCHF(Math.abs(delta)))
             } else {
-                verdictBox.style.backgroundColor = '#fff3cd'
-                verdictBox.style.borderLeft = '4px solid #ffc107'
+                verdictBox.classList.add('equal')
                 get('verdictTitle').innerText = tr('equal')
                 get('verdictText').innerText = tr('equalText', formatCHF(Math.abs(delta)))
                 get('floatingVerdict').innerText = tr('equalFloat', formatCHF(Math.abs(delta)))
@@ -1947,6 +2448,7 @@
             verdictBox.style.display = 'none'
             hasResults = false
             breakevenBox.style.display = 'none'
+            get('holdBox').style.display = 'none'
             chartState = null
         }
 
@@ -2054,7 +2556,10 @@
             parts.push(`<text x="${l + 8}" y="${t + 16}" style="fill:#2e7d32">${tr('cBuyCheaper')}</text>`)
         }
         if (right - bandHi > 150) {
-            parts.push(`<text x="${right - 8}" y="${t + 16}" text-anchor="end" style="fill:#b71c1c">${tr('cRentCheaper')}</text>`)
+            // At the bottom: the owning line crosses the top right corner.
+            // One row up if "Your price" sits in the same corner.
+            const y = bottom - (sc.x(st.price) > right - 200 ? 22 : 6)
+            parts.push(`<text x="${right - 8}" y="${y}" text-anchor="end" style="fill:#b71c1c">${tr('cRentCheaper')}</text>`)
         }
         if (bandLo < right) {
             parts.push(`<text x="${(bandLo + bandHi) / 2}" y="${t + 16}" text-anchor="middle" style="fill:#8d6e00">≈</text>`)
@@ -2245,6 +2750,9 @@
         })
         setTimeout(function() { btn.textContent = tr('copyLink') }, 2000)
     })
+    // Before saving, so that the link holds the updated estimate.
+    document.addEventListener('input', updateFees)
+    document.addEventListener('change', updateFees)
     document.addEventListener('input', saveStateToHash)
     document.addEventListener('change', saveStateToHash)
 
@@ -2263,7 +2771,20 @@
     initCantonSelect()
     initRateSelect()
     get('rateTerm').addEventListener('change', applyMarketRate)
-    get('canton').addEventListener('change', applyCantonRate)
+    get('canton').addEventListener('change', function() {
+        feesAuto = true
+        applyCantonRate()
+    })
+    // The canton selects at the top and in the fees row drive the main one.
+    cantonMirrors.forEach(function(m) {
+        m.addEventListener('input', function(evt) { evt.stopPropagation() })
+        m.addEventListener('change', function(evt) {
+            evt.stopPropagation()
+            get('canton').value = m.value
+            get('canton').dispatchEvent(new Event('change', { bubbles: true }))
+        })
+    })
+    get('buyingFees').addEventListener('input', function() { feesAuto = false })
     get('liveHere').addEventListener('change', function() {
         const k = findCanton(get('canton').value)
         if (k && (k.type === 'ne' || k.type === 'ge')) applyCantonRate()
@@ -2280,6 +2801,9 @@
     })
 
     loadStateFromHash()
+    // A shared link keeps its fees, even if they differ from the estimate.
+    feesAuto = Number(get('buyingFees').value) === estimateFees()
+    updateFees()
     updateCantonHint()
     updateRateHint()
     formatMoneyInputs()
