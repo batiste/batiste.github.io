@@ -547,6 +547,12 @@
             background: rgba(249, 168, 37, 0.35);
         }
 
+        .swatch-shade {
+            width: 90px;
+            height: 10px;
+            background: linear-gradient(90deg, rgba(46, 125, 50, 0.34), rgba(46, 125, 50, 0.03) 50%, rgba(198, 40, 40, 0.03) 50%, rgba(198, 40, 40, 0.34));
+        }
+
         .swatch-dashed {
             background: repeating-linear-gradient(90deg, var(--series-1) 0 4px, transparent 4px 7px);
         }
@@ -842,12 +848,13 @@
         <span id="legendAppreciation"><i class="swatch swatch-dashed"></i><span data-i18n="legAppr">Idem, moins la plus-value</span></span>
         <span><i class="swatch" style="background: var(--series-2);"></i><span data-i18n="legRent">Loyer mensuel</span></span>
         <span><i class="swatch swatch-band"></i><span data-i18n="legBand">À peu près égal (± 100 CHF / mois)</span></span>
+        <span><i class="swatch swatch-shade"></i><span data-i18n="legShade">Acheter : de 50 % moins cher que le loyer à 50 % plus cher</span></span>
     </div>
     <div class="chart-wrap">
         <svg id="breakevenChart" viewBox="0 0 800 300" role="img" aria-label="Coût mensuel de la propriété comparé au loyer, selon le prix du bien" data-i18n-aria="chartAria"></svg>
         <div id="chartTooltip" class="chart-tooltip" style="display: none;"></div>
     </div>
-    <p class="breakeven-note" data-i18n="chartNote">Le coût de la propriété augmente avec le prix, pas le loyer. Leur croisement donne le prix d’équilibre : à gauche, acheter coûte moins cher ; à droite, louer et investir coûte moins cher. Dans la bande orange, l’écart est inférieur à 100 CHF par mois : trop proche pour trancher vu les hypothèses. Survolez le graphique pour lire les valeurs. L’impôt sur le revenu lié au bien n’est pas pris en compte.</p>
+    <p class="breakeven-note" data-i18n="chartNote">Le coût de la propriété augmente avec le prix, pas le loyer. Leur croisement donne le prix d’équilibre : à gauche, acheter coûte moins cher ; à droite, louer et investir coûte moins cher. Dans la bande orange, l’écart est inférieur à 100 CHF par mois : trop proche pour trancher vu les hypothèses. Plus le rouge est foncé, plus l’achat est mauvais ; plus le vert est foncé, plus il est intéressant. Survolez le graphique pour lire les valeurs. L’impôt sur le revenu lié au bien n’est pas pris en compte.</p>
 </div>
 
 <div id="holdBox" class="breakeven" style="display: none;">
@@ -1335,7 +1342,7 @@
             tipMinusAppr: (x) => `Minus appreciation: ${x} / month`,
             tipRent: (x) => `Rent: ${x} / month`,
             tipBreakeven: 'Break-even',
-            tipCheaper: (buy, x) => `${buy ? 'Buying' : 'Renting'} cheaper by ${x} / month`,
+            tipCheaper: (buy, x, pct) => `${buy ? 'Buying' : 'Renting'} cheaper by ${x} / month (${pct}% of the rent)`,
             levNone: 'No mortgage: the return on own funds equals the net yield.',
             levPos: (y, r) => `<strong>Positive leverage:</strong> the property earns ${y}% net, more than the ${r}% mortgage rate. Borrowing increases the return on your own funds (and your risk).`,
             levNeg: (y, r) => `<strong>Negative leverage:</strong> the property earns ${y}% net, less than the ${r}% mortgage rate. Every franc borrowed reduces the return on your own funds.`,
@@ -1416,7 +1423,7 @@
             legAppr: 'Idem, moins la plus-value',
             legRent: 'Loyer mensuel',
             chartAria: 'Coût mensuel de la propriété comparé au loyer, selon le prix du bien',
-            chartNote: 'Le coût de la propriété augmente avec le prix, pas le loyer. Leur croisement donne le prix d’équilibre : à gauche, acheter coûte moins cher ; à droite, louer et investir coûte moins cher. Dans la bande orange, l’écart est inférieur à 100 CHF par mois : trop proche pour trancher vu les hypothèses. Survolez le graphique pour lire les valeurs. L’impôt sur le revenu lié au bien n’est pas pris en compte.',
+            chartNote: 'Le coût de la propriété augmente avec le prix, pas le loyer. Leur croisement donne le prix d’équilibre : à gauche, acheter coûte moins cher ; à droite, louer et investir coûte moins cher. Dans la bande orange, l’écart est inférieur à 100 CHF par mois : trop proche pour trancher vu les hypothèses. Plus le rouge est foncé, plus l’achat est mauvais ; plus le vert est foncé, plus il est intéressant. Survolez le graphique pour lire les valeurs. L’impôt sur le revenu lié au bien n’est pas pris en compte.',
             hideSummary: 'Masquer le résumé',
             hQuick: 'Acheter ou louer en bref',
             fBuying: 'Acheter :',
@@ -1574,6 +1581,7 @@
             cRentCheaper: 'Acheter : plus cher',
             tipEqual: (x) => `À peu près égal (${x} / mois d’écart)`,
             legBand: 'À peu près égal (± 100 CHF / mois)',
+            legShade: 'Acheter : de 50 % moins cher que le loyer à 50 % plus cher',
             cYAxis: 'CHF / mois',
             cXAxis: 'Prix du bien (CHF)',
             cYourPrice: 'Votre prix',
@@ -1583,7 +1591,7 @@
             tipMinusAppr: (x) => `Moins la plus-value : ${x} / mois`,
             tipRent: (x) => `Loyer : ${x} / mois`,
             tipBreakeven: 'Point d’équilibre',
-            tipCheaper: (buy, x) => `${buy ? 'Acheter' : 'Louer'} moins cher de ${x} / mois`,
+            tipCheaper: (buy, x, pct) => `${buy ? 'Acheter' : 'Louer'} moins cher de ${x} / mois (${pct} % du loyer)`,
             levNone: 'Sans hypothèque : le rendement des fonds propres égale le rendement net.',
             levPos: (y, r) => `<strong>Effet de levier positif :</strong> le bien rapporte ${y} % net, plus que le taux hypothécaire de ${r} %. Emprunter augmente le rendement de vos fonds propres (et votre risque).`,
             levNeg: (y, r) => `<strong>Effet de levier négatif :</strong> le bien rapporte ${y} % net, moins que le taux hypothécaire de ${r} %. Chaque franc emprunté réduit le rendement de vos fonds propres.`,
@@ -1667,7 +1675,7 @@
             legAppr: 'Dasselbe, abzüglich Wertsteigerung',
             legRent: 'Monatsmiete',
             chartAria: 'Monatliche Eigentumskosten im Vergleich zur Miete, nach Kaufpreis',
-            chartNote: 'Die Eigentumskosten steigen mit dem Preis, die Miete nicht. Wo sich die Linien kreuzen, liegt der Break-even-Preis: links davon ist Kaufen günstiger, rechts davon Mieten und Anlegen. Im orangen Band liegt die Differenz unter 100 CHF pro Monat: zu knapp für ein klares Urteil, gemessen an den Annahmen. Fahren Sie über die Grafik, um Werte abzulesen. Die Einkommenssteuer auf der Liegenschaft ist nicht berücksichtigt.',
+            chartNote: 'Die Eigentumskosten steigen mit dem Preis, die Miete nicht. Wo sich die Linien kreuzen, liegt der Break-even-Preis: links davon ist Kaufen günstiger, rechts davon Mieten und Anlegen. Im orangen Band liegt die Differenz unter 100 CHF pro Monat: zu knapp für ein klares Urteil, gemessen an den Annahmen. Je dunkler das Rot, desto schlechter der Kauf; je dunkler das Grün, desto besser. Fahren Sie über die Grafik, um Werte abzulesen. Die Einkommenssteuer auf der Liegenschaft ist nicht berücksichtigt.',
             hideSummary: 'Zusammenfassung ausblenden',
             hQuick: 'Kaufen oder Mieten – kurz',
             fBuying: 'Kaufen:',
@@ -1825,6 +1833,7 @@
             cRentCheaper: 'Kaufen: teurer',
             tipEqual: (x) => `Etwa gleich (${x} / Monat Differenz)`,
             legBand: 'Etwa gleich (± 100 CHF / Monat)',
+            legShade: 'Kaufen: von 50 % günstiger als die Miete bis 50 % teurer',
             cYAxis: 'CHF / Monat',
             cXAxis: 'Kaufpreis (CHF)',
             cYourPrice: 'Ihr Preis',
@@ -1834,7 +1843,7 @@
             tipMinusAppr: (x) => `Abzüglich Wertsteigerung: ${x} / Monat`,
             tipRent: (x) => `Miete: ${x} / Monat`,
             tipBreakeven: 'Break-even',
-            tipCheaper: (buy, x) => `${buy ? 'Kaufen' : 'Mieten'} günstiger um ${x} / Monat`,
+            tipCheaper: (buy, x, pct) => `${buy ? 'Kaufen' : 'Mieten'} günstiger um ${x} / Monat (${pct} % der Miete)`,
             levNone: 'Keine Hypothek: Die Eigenkapitalrendite entspricht der Nettorendite.',
             levPos: (y, r) => `<strong>Positiver Hebel:</strong> Die Liegenschaft rentiert netto ${y} %, mehr als der Hypothekarzins von ${r} %. Fremdkapital erhöht die Rendite Ihrer Eigenmittel (und Ihr Risiko).`,
             levNeg: (y, r) => `<strong>Negativer Hebel:</strong> Die Liegenschaft rentiert netto ${y} %, weniger als der Hypothekarzins von ${r} %. Jeder geliehene Franken senkt die Rendite Ihrer Eigenmittel.`,
@@ -2172,6 +2181,8 @@
 
     // Below this monthly difference (CHF), buying and renting count as roughly equal.
     const EQUAL_MARGIN = 100
+    // Chart shading: full colour once owning costs this share more (or less) than the rent.
+    const SHADE_FULL = 0.5
 
     // ===== HOLDING PERIOD: what buying and renting leave you with after `years` =====
     // The buyer sells, pays the selling costs and repays the mortgage. The renter
@@ -2572,21 +2583,27 @@
         const bandLo = Math.max(sc.x(st.bandLo), l)
         const bandHi = Math.min(sc.x(st.bandHi), right)
         const h = bottom - t
-        parts.push(`<rect x="${l}" y="${t}" width="${bandLo - l}" height="${h}" fill="#2e7d32" fill-opacity="0.09"/>`)
+        // The shade deepens with the gap to the rent. Owning cost is proportional
+        // to the price, so a gap of SHADE_FULL sits at breakeven * (1 ± SHADE_FULL).
+        const shade = (id, color, edge) =>
+            `<linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="${sc.x(st.breakeven)}" x2="${sc.x(st.breakeven * edge)}" y1="0" y2="0">` +
+            `<stop offset="0" stop-color="${color}" stop-opacity="0.03"/><stop offset="1" stop-color="${color}" stop-opacity="0.34"/></linearGradient>`
+        parts.push(`<defs>${shade('shadeGood', '#2e7d32', 1 - SHADE_FULL)}${shade('shadeBad', '#c62828', 1 + SHADE_FULL)}</defs>`)
+        parts.push(`<rect x="${l}" y="${t}" width="${bandLo - l}" height="${h}" fill="url(#shadeGood)"/>`)
         if (bandLo < right) {
             parts.push(`<rect x="${bandLo}" y="${t}" width="${bandHi - bandLo}" height="${h}" fill="#f9a825" fill-opacity="0.22"/>`)
         }
         if (bandHi < right) {
-            parts.push(`<rect x="${bandHi}" y="${t}" width="${right - bandHi}" height="${h}" fill="#c62828" fill-opacity="0.06"/>`)
+            parts.push(`<rect x="${bandHi}" y="${t}" width="${right - bandHi}" height="${h}" fill="url(#shadeBad)"/>`)
         }
         if (bandLo - l > 130) {
-            parts.push(`<text x="${l + 8}" y="${t + 16}" style="fill:#2e7d32">${tr('cBuyCheaper')}</text>`)
+            parts.push(`<text x="${l + 8}" y="${t + 16}" style="fill:#1b5e20">${tr('cBuyCheaper')}</text>`)
         }
         if (right - bandHi > 150) {
             // At the bottom: the owning line crosses the top right corner.
             // One row up if "Your price" sits in the same corner.
             const y = bottom - (sc.x(st.price) > right - 200 ? 22 : 6)
-            parts.push(`<text x="${right - 8}" y="${y}" text-anchor="end" style="fill:#b71c1c">${tr('cRentCheaper')}</text>`)
+            parts.push(`<text x="${right - 8}" y="${y}" text-anchor="end" style="fill:#7f0000">${tr('cRentCheaper')}</text>`)
         }
         if (bandLo < right) {
             parts.push(`<text x="${(bandLo + bandHi) / 2}" y="${t + 16}" text-anchor="middle" style="fill:#8d6e00">≈</text>`)
@@ -2607,6 +2624,9 @@
         // Lines (clipped to the plot)
         parts.push(`<clipPath id="plotClip"><rect x="${l}" y="${t}" width="${right - l}" height="${bottom - t}"/></clipPath>`)
         parts.push(`<g clip-path="url(#plotClip)">`)
+        // White halo: keeps the lines readable on the dark end of the shading.
+        ;[st.rentM, null].forEach(rent => parts.push(
+            `<line x1="${sc.x(0)}" y1="${sc.y(rent ?? 0)}" x2="${sc.x(sc.xMax)}" y2="${sc.y(rent ?? st.userCost * sc.xMax / 12)}" stroke="#fff" stroke-width="5" stroke-opacity="0.8"/>`))
         parts.push(`<line x1="${sc.x(0)}" y1="${sc.y(st.rentM)}" x2="${sc.x(sc.xMax)}" y2="${sc.y(st.rentM)}" stroke="var(--series-2)" stroke-width="2"/>`)
         if (st.userCostAppr !== null) {
             const yEnd = Math.max(st.userCostAppr, 0) * sc.xMax / 12
@@ -2683,7 +2703,7 @@
             ? tr('tipBreakeven')
             : Math.abs(diff) <= EQUAL_MARGIN
                 ? tr('tipEqual', formatCHF(Math.abs(diff)))
-                : tr('tipCheaper', diff > 0, formatCHF(Math.abs(diff))))
+                : tr('tipCheaper', diff > 0, formatCHF(Math.abs(diff)), Math.round(Math.abs(diff) / st.rentM * 100)))
 
         const tip = get('chartTooltip')
         tip.innerHTML = lines.join('<br>')
